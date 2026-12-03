@@ -7,13 +7,13 @@ This version, developed by Lord_Chaos, introduces new equipment, machines, singu
 ## Merged Projects
 
 - [Avaritiaddons](https://github.com/WanionCane/Avaritiaddons) by WanionCane.
-- [WanionLib](https://github.com/WanionCane/WanionLib) by WanionCane — required code integrated directly into the project.
+- [WanionLib](https://github.com/WanionCane/WanionLib) by WanionCane - required code integrated directly into the project.
 - [Eternal Singularity](https://www.curseforge.com/minecraft/mc-mods/eternal-singularity) by KingWealthyturtle, RCXcrafter and WanionCane.
 
 ## Additional Credits
 
-- [Avaritia 1.1x Unofficial](https://www.curseforge.com/minecraft/mc-mods/avaritia-1-1x-unofficial) — cosmic rendering for Infinity weapons.
-- [Avaritia Furnace](https://www.curseforge.com/minecraft/mc-mods/avaritia-furnace) — inspiration for the Infinity Furnace, with independently developed functionality and custom textures.
+- [Avaritia 1.1x Unofficial](https://www.curseforge.com/minecraft/mc-mods/avaritia-1-1x-unofficial) - cosmic rendering for Infinity weapons.
+- [Avaritia Furnace](https://www.curseforge.com/minecraft/mc-mods/avaritia-furnace) - inspiration for the Infinity Furnace, with independently developed functionality and custom textures.
 
 ## Requirements
 
