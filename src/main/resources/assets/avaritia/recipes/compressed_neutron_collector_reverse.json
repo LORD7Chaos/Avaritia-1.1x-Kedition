@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "avaritia:compressed_neutron_collector"
+    }
+  ],
+  "result": {
+    "item": "avaritia:neutron_collector",
+    "count": 9
+  }
+}

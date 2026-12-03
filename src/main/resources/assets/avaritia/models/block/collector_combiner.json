@@ -1,0 +1,9 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "top": "avaritia:blocks/machine/collector_combiner/top",
+    "front": "avaritia:blocks/machine/collector_combiner/front",
+    "side": "avaritia:blocks/machine/collector_combiner/side",
+    "particle": "avaritia:blocks/machine/collector_combiner/side"
+  }
+}

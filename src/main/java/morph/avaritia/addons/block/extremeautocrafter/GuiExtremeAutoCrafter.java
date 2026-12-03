@@ -1,0 +1,58 @@
+package morph.avaritia.addons.block.extremeautocrafter;
+
+/*
+ * Created by WanionCane(https://github.com/WanionCane).
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Slot;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.text.TextFormatting;
+import morph.avaritia.addons.block.RecipeResultItemBox;
+import morph.avaritia.lib.client.gui.EnergyElement;
+import morph.avaritia.lib.client.gui.ITooltipSupplier;
+import morph.avaritia.lib.client.gui.ItemElement;
+import morph.avaritia.lib.client.gui.WGuiContainer;
+import morph.avaritia.lib.client.gui.interaction.WInteraction;
+import morph.avaritia.lib.common.control.energy.EnergyControl;
+import morph.avaritia.lib.common.control.redstone.RedstoneControl;
+import morph.avaritia.lib.common.control.redstone.RedstoneControlWButton;
+
+import javax.annotation.Nonnull;
+import java.util.List;
+import java.util.function.Supplier;
+
+import static morph.avaritia.addons.Reference.MOD_ID;
+
+public final class GuiExtremeAutoCrafter extends WGuiContainer<TileEntityExtremeAutoCrafter>
+{
+	private static final ResourceLocation guiTexture = new ResourceLocation(MOD_ID, "textures/gui/extreme_auto_crafter.png");
+	private static final ITooltipSupplier extremeTooltipSupplier = new ExtremeTooltipSupplier();
+
+	public GuiExtremeAutoCrafter(@Nonnull final TileEntityExtremeAutoCrafter tileEntityExtremeAutoCrafter, @Nonnull final InventoryPlayer inventoryPlayer)
+	{
+		super(new ContainerExtremeAutoCrafter(tileEntityExtremeAutoCrafter, inventoryPlayer), guiTexture, 343, 276);
+		final Slot slot = inventorySlots.getSlot(tileEntityExtremeAutoCrafter.full);
+		addElement(new RecipeResultItemBox(() -> getTile().getExtremeRecipeField().getExtremeRecipeOutput(), this, slot.xPos - 1, slot.yPos - 29).setTooltipSupplier(extremeTooltipSupplier));
+		addElement(new RedstoneControlWButton(getControl(RedstoneControl.class), this, getGuiLeft() + getXSize() - 25, getGuiTop() + getYSize() - 25));
+		addElement(new EnergyElement(getControl(EnergyControl.class),this, getGuiLeft() + getXSize() - 25, getGuiTop() + getYSize() - 83));
+	}
+
+	private static final class ExtremeTooltipSupplier implements ITooltipSupplier
+	{
+		@Override
+		public List<String> getTooltip(@Nonnull final WInteraction wInteraction, @Nonnull final Supplier<ItemStack> supplier)
+		{
+			final List<String> tooltip = ItemElement.DEFAULT_ITEMSTACK_TOOLTIP_SUPPLIER.getTooltip(wInteraction, supplier);
+			tooltip.add("");
+			tooltip.add(TextFormatting.GOLD + I18n.format("avaritiaddons.clear.recipe"));
+			return tooltip;
+		}
+	}
+}

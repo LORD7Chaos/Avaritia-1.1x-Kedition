@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "avaritia:collector_combiner",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "avaritia:collector_combiner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "avaritia:collector_combiner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "avaritia:collector_combiner",
+      "y": 270
+    },
+    "inventory": {
+      "model": "avaritia:collector_combiner"
+    }
+  }
+}

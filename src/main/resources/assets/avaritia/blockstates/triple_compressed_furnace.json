@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "avaritia:compressed_furnace",
+      "y": 0
+    },
+    "facing=north,lit=true": {
+      "model": "avaritia:compressed_furnace_lit",
+      "y": 0
+    },
+    "facing=east,lit=false": {
+      "model": "avaritia:compressed_furnace",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "avaritia:compressed_furnace_lit",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "avaritia:compressed_furnace",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "avaritia:compressed_furnace_lit",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "avaritia:compressed_furnace",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "avaritia:compressed_furnace_lit",
+      "y": 270
+    },
+    "inventory": {
+      "model": "avaritia:compressed_furnace"
+    }
+  }
+}

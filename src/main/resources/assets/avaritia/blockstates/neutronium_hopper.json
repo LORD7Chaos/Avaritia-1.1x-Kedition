@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "enabled=true,facing=down": {
+      "model": "avaritia:neutronium_hopper_down"
+    },
+    "enabled=false,facing=down": {
+      "model": "avaritia:neutronium_hopper_down"
+    },
+    "facing=down": {
+      "model": "avaritia:neutronium_hopper_down"
+    },
+    "enabled=true,facing=north": {
+      "model": "avaritia:neutronium_hopper_side"
+    },
+    "enabled=false,facing=north": {
+      "model": "avaritia:neutronium_hopper_side"
+    },
+    "facing=north": {
+      "model": "avaritia:neutronium_hopper_side"
+    },
+    "enabled=true,facing=east": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 90
+    },
+    "enabled=false,facing=east": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 90
+    },
+    "enabled=true,facing=south": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 180
+    },
+    "enabled=false,facing=south": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 180
+    },
+    "enabled=true,facing=west": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 270
+    },
+    "enabled=false,facing=west": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "avaritia:neutronium_hopper_side",
+      "y": 270
+    }
+  }
+}

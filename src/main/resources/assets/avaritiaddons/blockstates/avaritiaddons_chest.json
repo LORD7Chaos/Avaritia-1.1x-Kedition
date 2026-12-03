@@ -1,0 +1,12 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "model": "avaritiaddons:avaritiaddons_chest"
+  },
+  "variants": {
+    "type": { "0": {}, "1": {}},
+    "facing": {
+      "north": {}, "south": {}, "east": {}, "west": {}
+    }
+  }
+}

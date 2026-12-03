@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "avaritia:blocks/avaritia_furnace_side_ani",
+    "down": "avaritia:blocks/avaritia_furnace_top_ani",
+    "up": "avaritia:blocks/avaritia_furnace_top_ani",
+    "north": "avaritia:blocks/avaritia_furnace_front_ani",
+    "south": "avaritia:blocks/avaritia_furnace_side_ani",
+    "east": "avaritia:blocks/avaritia_furnace_side_ani",
+    "west": "avaritia:blocks/avaritia_furnace_side_ani"
+  }
+}

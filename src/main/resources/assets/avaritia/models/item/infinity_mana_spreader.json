@@ -1,0 +1,9 @@
+{
+  "parent": "avaritia:block/infinity_mana_spreader",
+  "textures": {
+    "particle": "avaritia:blocks/infinity_mana_spreader_material",
+    "inside": "avaritia:blocks/infinity_mana_spreader_inside",
+    "side": "avaritia:blocks/infinity_mana_spreader_side",
+    "material": "avaritia:blocks/infinity_mana_spreader_material"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "botania:block/shapes/pool",
+  "textures": {
+    "all": "avaritia:blocks/botania/crystal_matrix_mana_pool",
+    "particle": "avaritia:blocks/botania/crystal_matrix_mana_pool"
+  }
+}

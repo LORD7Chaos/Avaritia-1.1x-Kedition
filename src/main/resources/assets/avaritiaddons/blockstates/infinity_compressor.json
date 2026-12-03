@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "avaritiaddons:infinity_compressor"
+    },
+    "facing=east": {
+      "model": "avaritiaddons:infinity_compressor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "avaritiaddons:infinity_compressor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "avaritiaddons:infinity_compressor",
+      "y": 270
+    },
+    "inventory": {
+      "model": "avaritiaddons:infinity_compressor"
+    }
+  }
+}
