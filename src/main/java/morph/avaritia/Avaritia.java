@@ -35,7 +35,7 @@ import net.minecraftforge.oredict.OreDictionary;
 public class Avaritia {
    public static final String MOD_ID = "avaritia";
    public static final String MOD_NAME = "Avaritia";
-   public static final String MOD_VERSION = "2.0.0";
+   public static final String MOD_VERSION = "2.1.0";
    public static final String DEPENDENCIES = "required-after:codechickenlib@[3.2.3,);";
    public static CreativeTabs tab = new SimpleCreativeTab("avaritia", "avaritia:resource", 5);
    @Instance("avaritia")
