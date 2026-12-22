@@ -1,0 +1,5 @@
+The textures in assets/avaritia/textures/blocks/thaumcraft are recoloured from the essentia
+smeltery and warded jar textures of Thaumcraft 6, (c) Azanor.
+
+No license permitting reuse of those textures was found in the Thaumcraft source archive.
+Ask the author for permission before distributing them.

@@ -1,6 +1,6 @@
 package morph.avaritia.compat.thaumcraft;
 
-import morph.avaritia.Avaritia;
+import morph.avaritia.compat.CompatTabs;
 import morph.avaritia.api.registration.IModelRegister;
 import morph.avaritia.init.ModItems;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -17,7 +17,7 @@ public class ItemBigPearl extends Item implements IModelRegister {
       this.setTranslationKey("avaritia:extremely_primordial_pearl");
       this.setRegistryName("extremely_primordial_pearl");
       this.setMaxStackSize(1);
-      this.setCreativeTab(Avaritia.tab);
+      this.setCreativeTab(CompatTabs.THAUMCRAFT);
       this.setFull3D();
    }
 

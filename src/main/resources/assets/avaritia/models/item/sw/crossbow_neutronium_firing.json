@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/crossbow_wood_pulling_0",
+  "textures": {
+    "layer0": "avaritia:items/sw/crossbow_neutronium_loaded"
+  }
+}

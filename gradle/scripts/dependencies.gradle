@@ -36,10 +36,24 @@ configurations {
 dependencies {
     // Put compatible Minecraft 1.12.2 development/API jars in libs/.
     // Compile against them without bundling other mods into Avaritia.
-    compileOnly fileTree(dir: "libs", include: ["*.jar"], exclude: ["Thaumcraft-*.jar", "Botania*.jar"])
+    compileOnly fileTree(dir: "libs", include: ["*.jar"], exclude: ["Thaumcraft-*.jar", "Botania*.jar", "FarmersDelight*.jar", "SpartanWeaponry*.jar", "CoFH*.jar", "RedstoneFlux*.jar", "Thermal*.jar"])
     compileOnly rfg.deobf(project.files("libs/Thaumcraft-1.12.2-6.1.BETA26.jar"))
     fileTree(dir: "libs", include: ["Botania*.jar"]).files.each { botaniaJar ->
         compileOnly rfg.deobf(project.files(botaniaJar))
+    }
+    // Release jars are obfuscated, so they are remapped to the project's mappings.
+    fileTree(dir: "libs", include: ["FarmersDelight*.jar"]).files.each { farmersJar ->
+        compileOnly rfg.deobf(project.files(farmersJar))
+    }
+    fileTree(dir: "libs", include: ["SpartanWeaponry*.jar"]).files.each { spartanJar ->
+        compileOnly rfg.deobf(project.files(spartanJar))
+    }
+    fileTree(dir: "libs", include: ["CoFHCore*.jar", "RedstoneFlux*.jar", "Thermal*.jar"]).files.each { thermalJar ->
+        compileOnly rfg.deobf(project.files(thermalJar))
+    }
+    // Only the mixins of the Thermal integration use it.
+    compileOnly("zone.rong:mixinbooter:${propertyString('mixin_booter_version')}") {
+        transitive = false
     }
     // Optional: load these dependencies in the development client as well.
     if (project.findProperty("local_mods_at_runtime") == "true") {

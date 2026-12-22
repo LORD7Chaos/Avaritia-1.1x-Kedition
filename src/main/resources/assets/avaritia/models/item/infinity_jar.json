@@ -1,0 +1,35 @@
+{
+  "parent": "avaritia:block/thaumcraft/infinity_jar",
+  "overrides": [
+    {
+      "predicate": {
+        "fill": 0
+      },
+      "model": "avaritia:block/thaumcraft/infinity_jar"
+    },
+    {
+      "predicate": {
+        "fill": 1
+      },
+      "model": "avaritia:block/thaumcraft/infinity_jar_25"
+    },
+    {
+      "predicate": {
+        "fill": 2
+      },
+      "model": "avaritia:block/thaumcraft/infinity_jar_50"
+    },
+    {
+      "predicate": {
+        "fill": 3
+      },
+      "model": "avaritia:block/thaumcraft/infinity_jar_75"
+    },
+    {
+      "predicate": {
+        "fill": 4
+      },
+      "model": "avaritia:block/thaumcraft/infinity_jar_100"
+    }
+  ]
+}

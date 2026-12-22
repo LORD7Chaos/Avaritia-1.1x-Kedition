@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "farmersdelight:block/crate_bottom",
+    "side": "avaritia:blocks/fd/blaze/blaze_tomatoes_crate_side",
+    "top": "avaritia:blocks/fd/blaze/blaze_tomatoes_crate_top"
+  }
+}

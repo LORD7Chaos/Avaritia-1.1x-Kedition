@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/crossbow_wood",
+  "textures": {
+    "layer0": "avaritia:items/sw/crossbow_crystal_matrix_loaded"
+  }
+}

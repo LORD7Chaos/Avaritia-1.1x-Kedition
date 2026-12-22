@@ -85,9 +85,9 @@ public final class TileEntityExtremeAutoCrafter extends WTileEntity implements I
 			return;
 		if (patternMap == null)
 			patternMap = MetaItem.getKeySizeMap(half, full, itemStacks);
-		if (outputStack.isEmpty() && notMatches(MetaItem.getSmartKeySizeMap(0, half, itemStacks), patternMap))
+		if (!outputStack.isEmpty() && outputStack.getCount() + recipeStack.getCount() > outputStack.getMaxStackSize())
 			return;
-		else if (!outputStack.isEmpty() && outputStack.getCount() + recipeStack.getCount() > outputStack.getMaxStackSize() || notMatches(MetaItem.getSmartKeySizeMap(0, half, itemStacks), patternMap))
+		if (notMatches(MetaItem.getSmartKeySizeMap(0, half, itemStacks), patternMap))
 			return;
 		allControls.forEach(IControl::operate);
 		cleanInput();

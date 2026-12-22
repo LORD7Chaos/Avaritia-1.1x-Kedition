@@ -56,6 +56,17 @@ public class Proxy {
       EntityRegistry.registerModEntity(
          new ResourceLocation("avaritia:heaven_sub_arrow"), EntityHeavenSubArrow.class, "HeavenSubArrow", 4, Avaritia.instance, 32, 2, true
       );
+      if (Compat.farmers) {
+         morph.avaritia.compat.farmersdelight.FDCompat.preInit();
+      }
+      if (Compat.spartan) {
+         morph.avaritia.compat.spartanweaponry.SWCompat.preInit();
+      }
+      if (Compat.thermal) {
+         morph.avaritia.compat.thermal.ThermalCompat.preInit();
+      } else if (net.minecraftforge.fml.common.Loader.isModLoaded("thermalexpansion") && ConfigHandler.thermalExpansion) {
+         org.apache.logging.log4j.LogManager.getLogger("Avaritia").warn("Thermal Expansion integration needs MixinBooter, skipping it");
+      }
       if (Compat.thaumic) {
          try {
             Lucrum.preInit();
@@ -65,7 +76,6 @@ public class Proxy {
             Compat.thaumic = false;
          }
       }
-
       if (Compat.blood) {
          try {
             Bloody.preInit();
@@ -75,7 +85,6 @@ public class Proxy {
             Compat.blood = false;
          }
       }
-
       if (Compat.botan) {
          try {
             Tsundere.preInit();
@@ -86,7 +95,6 @@ public class Proxy {
          }
       }
    }
-
    public void init(FMLInitializationEvent event) {
       if (Compat.thaumic) {
          try {
@@ -97,7 +105,6 @@ public class Proxy {
             Compat.thaumic = false;
          }
       }
-
       if (Compat.botan) {
          try {
             Tsundere.init();
@@ -107,7 +114,6 @@ public class Proxy {
             Compat.botan = false;
          }
       }
-
       if (Loader.isModLoaded("tails")) {
          try {
             InfiniteFoxes.floof();
@@ -117,7 +123,6 @@ public class Proxy {
          }
       }
    }
-
    public void postInit(FMLPostInitializationEvent event) {
       singulariteam.eternalsingularity.EternalSingularityMod.postInit();
       if (Compat.thaumic) {
@@ -130,8 +135,16 @@ public class Proxy {
          }
       }
    }
-
    public void initRecipes() {
+      if (Compat.farmers) {
+         morph.avaritia.compat.farmersdelight.FDCompat.initRecipes();
+      }
+      if (Compat.spartan) {
+         morph.avaritia.compat.spartanweaponry.SWCompat.initRecipes();
+      }
+      if (Compat.thermal) {
+         morph.avaritia.compat.thermal.ThermalCompat.initRecipes();
+      }
       if (Compat.thaumic) {
          try {
             Lucrum.initRecipes();
@@ -141,7 +154,6 @@ public class Proxy {
             Compat.thaumic = false;
          }
       }
-
       if (Compat.botan) {
          try {
             Tsundere.initRecipes();
@@ -151,7 +163,6 @@ public class Proxy {
             Compat.botan = false;
          }
       }
-
       if (Compat.blood) {
          try {
             Bloody.initRecipes();
@@ -161,7 +172,6 @@ public class Proxy {
             Compat.blood = false;
          }
       }
-
       if (Compat.te) {
          try {
             ItemStack cell = new ItemStack((Item)ForgeRegistries.ITEMS.getValue(new ResourceLocation("thermalexpansion", "cell")));
@@ -194,7 +204,6 @@ public class Proxy {
             Compat.te = false;
          }
       }
-
       if (Compat.ae2) {
          try {
             Item resource = Compat.getItem("appliedenergistics2", "material");
@@ -226,18 +235,14 @@ public class Proxy {
          }
       }
    }
-
    public void addModelRegister(IModelRegister register) {
    }
-
    public boolean isClient() {
       return false;
    }
-
    public boolean isServer() {
       return true;
    }
-
    public World getClientWorld() {
       return null;
    }

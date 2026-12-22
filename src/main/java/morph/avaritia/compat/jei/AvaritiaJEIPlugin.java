@@ -71,6 +71,11 @@ public class AvaritiaJEIPlugin implements IModPlugin {
       registry.handleRecipes(ICompressorRecipe.class, CompressorRecipeWrapper::new, "Avatitia.Compressor");
       registry.addRecipeClickArea(GUINeutroniumCompressor.class, 62, 35, 22, 15, new String[]{"Avatitia.Compressor"});
       registry.addRecipeCatalyst(new ItemStack(ModBlocks.neutronium_compressor), new String[]{"Avatitia.Compressor"});
+      if (morph.avaritia.compat.Compat.botan) {
+         for (net.minecraft.block.Block pool : new net.minecraft.block.Block[]{ModBlocks.crystal_matrix_mana_pool, ModBlocks.neutronium_mana_pool, ModBlocks.infinity_mana_pool}) {
+            registry.addRecipeCatalyst(new ItemStack(pool), "botania.manaPool");
+         }
+      }
    }
 
    @Override

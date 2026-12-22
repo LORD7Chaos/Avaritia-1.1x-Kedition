@@ -29,6 +29,7 @@ public class CompatClient {
    public static void comprettify() {
       if (Compat.thaumic) {
          morph.avaritia.compat.thaumcraft.InfinityRunicMatrixClient.init();
+         morph.avaritia.compat.thaumcraft.AvaritiaJarClient.init();
       }
       if (Compat.botan) {
          ClientRegistry.bindTileEntitySpecialRenderer(TileInfinitato.class, new RenderTileInfinitato());

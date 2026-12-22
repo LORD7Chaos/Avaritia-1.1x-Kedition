@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "avaritia:blocks/fd/neutronium/neutronium_wheats_stage_7"
+  }
+}

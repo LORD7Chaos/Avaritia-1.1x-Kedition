@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/longbow_wood_pulling_2",
+  "textures": {
+    "layer0": "avaritia:items/sw/longbow_infinity_pulling_2"
+  }
+}

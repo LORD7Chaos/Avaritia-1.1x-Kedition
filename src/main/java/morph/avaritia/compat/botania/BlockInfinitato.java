@@ -1,7 +1,7 @@
 package morph.avaritia.compat.botania;
 
+import morph.avaritia.compat.CompatTabs;
 import javax.annotation.Nonnull;
-import morph.avaritia.Avaritia;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
@@ -35,7 +35,7 @@ public class BlockInfinitato extends BlockContainer implements ILexiconable {
       this.setRegistryName("infinitato");
       this.setTranslationKey("avaritia.infinitato");
       this.setHardness(0.25F);
-      this.setCreativeTab(Avaritia.tab);
+      this.setCreativeTab(CompatTabs.BOTANIA);
    }
 
    public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {

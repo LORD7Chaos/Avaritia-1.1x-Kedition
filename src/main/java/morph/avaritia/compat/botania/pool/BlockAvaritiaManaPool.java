@@ -10,6 +10,7 @@
  */
 package morph.avaritia.compat.botania.pool;
 
+import morph.avaritia.compat.CompatTabs;
 import morph.avaritia.Avaritia;
 import morph.avaritia.api.registration.IModelRegister;
 import net.minecraft.block.Block;
@@ -68,7 +69,7 @@ public class BlockAvaritiaManaPool extends Block implements IWandHUD, IWandable,
         this.tileSupplier = tileSupplier;
         setRegistryName("avaritia", registryName);
         setTranslationKey("avaritia." + translationKey);
-        setCreativeTab(Avaritia.tab);
+        setCreativeTab(CompatTabs.BOTANIA);
 		setHardness(2.0F);
 		setResistance(10.0F);
 		setSoundType(SoundType.STONE);

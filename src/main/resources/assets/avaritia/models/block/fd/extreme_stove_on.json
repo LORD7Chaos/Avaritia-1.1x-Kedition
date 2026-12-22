@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "avaritia:blocks/fd/extreme_stove_bottom_on",
+    "up": "avaritia:blocks/fd/extreme_stove_top_on",
+    "north": "avaritia:blocks/fd/extreme_stove_front_on",
+    "south": "avaritia:blocks/fd/extreme_stove_side",
+    "west": "avaritia:blocks/fd/extreme_stove_side",
+    "east": "avaritia:blocks/fd/extreme_stove_side",
+    "particle": "avaritia:blocks/fd/extreme_stove_front_on"
+  }
+}

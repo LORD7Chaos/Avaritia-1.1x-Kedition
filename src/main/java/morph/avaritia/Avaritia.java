@@ -30,7 +30,7 @@ import net.minecraftforge.oredict.OreDictionary;
    name = "Avaritia",
    version = "3.4.0",
    acceptedMinecraftVersions = "[1.12]",
-   dependencies = "required-after:codechickenlib@[3.2.3,);after:thaumcraft;after:bloodmagic;after:botania"
+   dependencies = "required-after:codechickenlib@[3.2.3,);after:thaumcraft;after:bloodmagic;after:botania;after:farmersdelight;after:spartanweaponry;after:thermalexpansion"
 )
 public class Avaritia {
    public static final String MOD_ID = "avaritia";

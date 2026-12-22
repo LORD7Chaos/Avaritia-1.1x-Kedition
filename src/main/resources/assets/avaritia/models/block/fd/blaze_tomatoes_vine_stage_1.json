@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "avaritia:blocks/fd/blaze/blaze_tomatoes_vine_stage_1"
+  }
+}

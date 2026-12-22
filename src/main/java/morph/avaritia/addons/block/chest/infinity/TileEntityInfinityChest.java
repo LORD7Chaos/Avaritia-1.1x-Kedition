@@ -24,7 +24,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class TileEntityInfinityChest extends TileEntityAvaritiaddonsChest
+public class TileEntityInfinityChest extends TileEntityAvaritiaddonsChest
 {
 	private static final NonNullList<ItemStack> EMPTY_NON_NULL_LIST = NonNullList.withSize(0, ItemStack.EMPTY);
 	private final List<InfinityMatching> infinityMatchingList = new ArrayList<>();

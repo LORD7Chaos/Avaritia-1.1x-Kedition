@@ -32,9 +32,15 @@ public class ConfigHandler {
    public static boolean ae2 = true;
    public static boolean thaumic = true;
    public static boolean botan = true;
+   public static boolean farmersDelight = true;
+   public static boolean spartanWeaponry = true;
+   public static boolean thermalExpansion = true;
    public static boolean blood = true;
    public static boolean te = true;
    public static boolean forestry = true;
+   public static int crystalMatrixPoolMana = 10000000;
+   public static int neutroniumPoolMana = 100000000;
+   public static int infinityPoolMana = 1000000000;
 
    public static void init(File file) {
       config = new ConfigFile(file, false);
@@ -93,9 +99,17 @@ public class ConfigHandler {
       ae2 = general.getTag("ae2").setDefaultBoolean(true).getBoolean();
       thaumic = general.getTag("thaumic").setDefaultBoolean(true).getBoolean();
       botan = general.getTag("botan").setDefaultBoolean(true).getBoolean();
+      farmersDelight = general.getTag("farmersDelight").setDefaultBoolean(true).getBoolean();
+      spartanWeaponry = general.getTag("spartanWeaponry").setDefaultBoolean(true).getBoolean();
+      thermalExpansion = general.getTag("thermalExpansion").setDefaultBoolean(true).getBoolean();
       blood = general.getTag("blood").setDefaultBoolean(true).getBoolean();
       te = general.getTag("te").setDefaultBoolean(true).getBoolean();
       forestry = general.getTag("forestry").setDefaultBoolean(true).getBoolean();
+      general = config.getTag("mana_pools");
+      general.setComment("Mana capacity of the Avaritia mana pools, from 1000 to 2147483647. A pool holding more than the new capacity loses the excess. A vanilla Botania pool holds 1000000.");
+      crystalMatrixPoolMana = Math.max(1000, general.getTag("crystal_matrix_capacity").setDefaultInt(10000000).getInt());
+      neutroniumPoolMana = Math.max(1000, general.getTag("neutronium_capacity").setDefaultInt(100000000).getInt());
+      infinityPoolMana = Math.max(1000, general.getTag("infinity_capacity").setDefaultInt(1000000000).getInt());
       general = config.getTag("balance");
       general.setComment("Balance modifications for the Compressor.");
       tag = general.getTag("cost_modifier");

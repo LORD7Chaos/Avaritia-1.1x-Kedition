@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "avaritia:blocks/fd/diamond_lattice_potatoes_stage_0"
+  }
+}

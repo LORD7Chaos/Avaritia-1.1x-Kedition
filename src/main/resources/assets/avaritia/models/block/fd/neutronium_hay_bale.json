@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_top",
+    "side": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_side"
+  }
+}

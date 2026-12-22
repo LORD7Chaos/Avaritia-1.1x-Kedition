@@ -19,6 +19,7 @@ public class GUIHandler implements IGuiHandler {
       BlockPos pos = new BlockPos(x, y, z);
       TileEntity tile = world.getTileEntity(pos);
       switch (ID) {
+         case 50: case 51: case 52: return morph.avaritia.compat.Compat.farmers ? morph.avaritia.compat.farmersdelight.gui.FDGuiHandler.client(player, tile) : null;
          case 40: return tile instanceof morph.avaritia.tile.TileCollectorCombiner ? new morph.avaritia.client.gui.GuiCollectorCombiner(player.inventory, (morph.avaritia.tile.TileCollectorCombiner)tile) : null;
          case 31: case 32: case 33: return tile instanceof morph.avaritia.tile.TileCompressedFurnace ? new net.minecraft.client.gui.inventory.GuiFurnace(player.inventory, (morph.avaritia.tile.TileCompressedFurnace)tile) : null;
          case 30: return tile instanceof morph.avaritia.tile.TileInfinityFurnace ? new morph.avaritia.client.gui.GuiInfinityFurnace(player.inventory,(morph.avaritia.tile.TileInfinityFurnace)tile) : null;
@@ -53,6 +54,7 @@ case morph.avaritia.addons.Avaritiaddons.GUI_ID_EXTREME_AUTO_CRAFTER:
       BlockPos pos = new BlockPos(x, y, z);
       TileEntity tile = world.getTileEntity(pos);
       switch (ID) {
+         case 50: case 51: case 52: return morph.avaritia.compat.Compat.farmers ? morph.avaritia.compat.farmersdelight.gui.FDGuiHandler.server(player, tile) : null;
          case 40: return tile instanceof morph.avaritia.tile.TileCollectorCombiner ? new morph.avaritia.container.ContainerCollectorCombiner(player.inventory, (morph.avaritia.tile.TileCollectorCombiner)tile) : null;
          case 31: case 32: case 33: return tile instanceof morph.avaritia.tile.TileCompressedFurnace ? new net.minecraft.inventory.ContainerFurnace(player.inventory, (morph.avaritia.tile.TileCompressedFurnace)tile) : null;
          case 30: return tile instanceof morph.avaritia.tile.TileInfinityFurnace ? new morph.avaritia.container.ContainerInfinityFurnace(player.inventory,(morph.avaritia.tile.TileInfinityFurnace)tile) : null;

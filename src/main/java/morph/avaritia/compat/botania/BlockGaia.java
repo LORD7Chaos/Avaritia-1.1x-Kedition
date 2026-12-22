@@ -1,6 +1,6 @@
 package morph.avaritia.compat.botania;
 
-import morph.avaritia.Avaritia;
+import morph.avaritia.compat.CompatTabs;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -18,7 +18,7 @@ public class BlockGaia extends Block {
       this.setHarvestLevel("pickaxe", 3);
       this.setHardness(50.0F);
       this.setResistance(2000.0F);
-      this.setCreativeTab(Avaritia.tab);
+      this.setCreativeTab(CompatTabs.BOTANIA);
    }
 
    public boolean isBeaconBase(IBlockAccess world, BlockPos pos, BlockPos beacon) {

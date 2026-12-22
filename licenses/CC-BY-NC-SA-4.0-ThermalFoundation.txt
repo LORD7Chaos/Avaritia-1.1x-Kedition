@@ -1,0 +1,11 @@
+The textures in assets/avaritia/textures/items/thermal are recoloured from the upgrade kit
+textures of Thermal Foundation, (c) Team CoFH.
+
+The textures in assets/avaritia/textures/blocks/thermal are recoloured from the machine and
+dynamo level overlays of Thermal Expansion, (c) Team CoFH.
+
+Thermal Foundation and Thermal Expansion art is released under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International license (CC BY-NC-SA 4.0):
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The recoloured textures are distributed under the same license.

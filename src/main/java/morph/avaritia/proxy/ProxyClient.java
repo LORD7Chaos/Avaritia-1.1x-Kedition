@@ -135,6 +135,16 @@ public class ProxyClient extends Proxy {
          net.minecraftforge.client.model.ModelLoader.setCustomModelResourceLocation(net.minecraft.item.Item.getItemFromBlock(furnace), 0, new ModelResourceLocation(furnace.getRegistryName(), "inventory"));
       }
       CompatClient.earlyComprettify();
+      if (morph.avaritia.compat.Compat.farmers) {
+         morph.avaritia.compat.farmersdelight.client.FDClient.preInit();
+      }
+      if (morph.avaritia.compat.Compat.spartan) {
+         morph.avaritia.compat.spartanweaponry.client.SWClient.preInit();
+      }
+
+      if (morph.avaritia.compat.Compat.thermal) {
+         morph.avaritia.compat.thermal.client.ThermalClient.preInit();
+      }
       this.registerRenderers();
       PacketCustom.assignHandler("avaritia", new ClientPacketHandler());
    }
@@ -144,6 +154,9 @@ public class ProxyClient extends Proxy {
       super.init(event);
       morph.avaritia.addons.AddonsClient.init();
       CompatClient.comprettify();
+      if (morph.avaritia.compat.Compat.thermal) {
+         morph.avaritia.compat.thermal.client.ThermalOverlays.extendModelKeys();
+      }
    }
 
    @Override

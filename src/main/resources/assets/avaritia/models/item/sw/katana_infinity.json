@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/katana_wood",
+  "textures": {
+    "layer0": "avaritia:items/sw/katana_infinity"
+  }
+}

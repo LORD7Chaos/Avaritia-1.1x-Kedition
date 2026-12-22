@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "avaritia:items/fd/diamond_lattice/diamond_lattice_potato"
+  }
+}

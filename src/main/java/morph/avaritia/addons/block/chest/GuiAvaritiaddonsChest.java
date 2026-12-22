@@ -24,4 +24,9 @@ public abstract class GuiAvaritiaddonsChest <C extends TileEntityAvaritiaddonsCh
 	{
 		super(wContainer, guiTexture, 500, 276);
 	}
+
+	protected GuiAvaritiaddonsChest(@Nonnull final WContainer<C> wContainer, @Nonnull final ResourceLocation texture)
+	{
+		super(wContainer, texture, 500, 276);
+	}
 }

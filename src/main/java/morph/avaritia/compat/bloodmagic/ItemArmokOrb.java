@@ -1,5 +1,6 @@
 package morph.avaritia.compat.bloodmagic;
 
+import morph.avaritia.compat.CompatTabs;
 import WayofTime.bloodmagic.ConfigHandler;
 import WayofTime.bloodmagic.core.data.Binding;
 import WayofTime.bloodmagic.core.data.SoulNetwork;
@@ -11,7 +12,6 @@ import WayofTime.bloodmagic.util.helper.PlayerHelper;
 import WayofTime.bloodmagic.util.helper.TextHelper;
 import java.util.List;
 import javax.annotation.Nullable;
-import morph.avaritia.Avaritia;
 import morph.avaritia.api.registration.IModelRegister;
 import morph.avaritia.init.ModItems;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -34,7 +34,7 @@ public class ItemArmokOrb extends ItemBindableBase implements IBloodOrb, IModelR
    public ItemArmokOrb() {
       this.setMaxStackSize(1);
       this.setMaxDamage(0);
-      this.setCreativeTab(Avaritia.tab);
+      this.setCreativeTab(CompatTabs.BLOOD_MAGIC);
       this.setTranslationKey("avaritia:armok_orb");
       this.setRegistryName("armok_orb");
    }

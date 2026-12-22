@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/pike_wood",
+  "textures": {
+    "layer0": "avaritia:items/sw/pike_crystal_matrix"
+  }
+}

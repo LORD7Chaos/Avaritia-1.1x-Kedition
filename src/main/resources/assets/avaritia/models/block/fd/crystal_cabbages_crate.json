@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "farmersdelight:block/crate_bottom",
+    "side": "avaritia:blocks/fd/crystal/crystal_cabbages_crate_side",
+    "top": "avaritia:blocks/fd/crystal/crystal_cabbages_crate_top"
+  }
+}

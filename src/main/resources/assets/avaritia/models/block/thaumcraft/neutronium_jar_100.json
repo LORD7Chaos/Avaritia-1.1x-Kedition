@@ -1,0 +1,9 @@
+{
+  "parent": "thaumcraft:block/jar_normal_100",
+  "textures": {
+    "side": "avaritia:blocks/thaumcraft/neutronium_jar_side",
+    "top": "avaritia:blocks/thaumcraft/neutronium_jar_top",
+    "bottom": "avaritia:blocks/thaumcraft/neutronium_jar_bottom",
+    "particle": "avaritia:blocks/thaumcraft/neutronium_jar_side"
+  }
+}

@@ -1,6 +1,6 @@
 package morph.avaritia.compat.thaumcraft;
 
-import morph.avaritia.Avaritia;
+import morph.avaritia.compat.CompatTabs;
 import morph.avaritia.api.registration.IModelRegister;
 import morph.avaritia.init.ModItems;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -23,7 +23,7 @@ public class ItemAkashicRecord extends Item implements IModelRegister {
       this.setTranslationKey("avaritia:akashic_record");
       this.setRegistryName("akashic_record");
       this.setMaxStackSize(1);
-      this.setCreativeTab(Avaritia.tab);
+      this.setCreativeTab(CompatTabs.THAUMCRAFT);
    }
 
    public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {

@@ -1,0 +1,14 @@
+{
+  "parent": "spartanweaponry:item/parrying_dagger_wood",
+  "textures": {
+    "layer0": "avaritia:items/sw/parrying_dagger_infinity"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "avaritia:item/sw/parrying_dagger_infinity_blocking"
+    }
+  ]
+}

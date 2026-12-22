@@ -122,6 +122,188 @@
           ]
         }
       ]
+    },
+    {
+      "key": "AVARITIA_CRYSTAL_MATRIX_SMELTER",
+      "name": "avaritia.research.crystal_matrix_smelter.title",
+      "category": "ALCHEMY",
+      "icons": [
+        "avaritia:crystal_matrix_smelter"
+      ],
+      "parents": [
+        "ESSENTIASMELTERVOID"
+      ],
+      "location": [
+        12,
+        2
+      ],
+      "stages": [
+        {
+          "text": "avaritia.research.crystal_matrix_smelter.text",
+          "required_knowledge": [
+            "THEORY;ALCHEMY;2",
+            "THEORY;ARTIFICE;1"
+          ]
+        },
+        {
+          "text": "avaritia.research.crystal_matrix_smelter.complete.text",
+          "recipes": [
+            "avaritia:crystal_matrix_smelter"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AVARITIA_NEUTRONIUM_SMELTER",
+      "name": "avaritia.research.neutronium_smelter.title",
+      "category": "ALCHEMY",
+      "icons": [
+        "avaritia:neutronium_smelter"
+      ],
+      "parents": [
+        "AVARITIA_CRYSTAL_MATRIX_SMELTER"
+      ],
+      "location": [
+        12,
+        4
+      ],
+      "stages": [
+        {
+          "text": "avaritia.research.neutronium_smelter.text",
+          "required_knowledge": [
+            "THEORY;ALCHEMY;3",
+            "THEORY;ARTIFICE;2"
+          ]
+        },
+        {
+          "text": "avaritia.research.neutronium_smelter.complete.text",
+          "recipes": [
+            "avaritia:neutronium_smelter"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AVARITIA_INFINITY_SMELTER",
+      "name": "avaritia.research.infinity_smelter.title",
+      "category": "ALCHEMY",
+      "icons": [
+        "avaritia:infinity_smelter"
+      ],
+      "parents": [
+        "AVARITIA_NEUTRONIUM_SMELTER"
+      ],
+      "location": [
+        12,
+        6
+      ],
+      "stages": [
+        {
+          "text": "avaritia.research.infinity_smelter.text",
+          "required_knowledge": [
+            "THEORY;ALCHEMY;4",
+            "THEORY;ARTIFICE;2",
+            "THEORY;ELDRITCH;2"
+          ]
+        },
+        {
+          "text": "avaritia.research.infinity_smelter.complete.text",
+          "recipes": [
+            "avaritia:infinity_smelter"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AVARITIA_CRYSTAL_MATRIX_JAR",
+      "name": "avaritia.research.crystal_matrix_jar.title",
+      "category": "ALCHEMY",
+      "icons": [
+        "avaritia:crystal_matrix_jar"
+      ],
+      "parents": [
+        "WARDEDJARS"
+      ],
+      "location": [
+        4,
+        -6
+      ],
+      "stages": [
+        {
+          "text": "avaritia.research.crystal_matrix_jar.text",
+          "required_knowledge": [
+            "THEORY;ALCHEMY;1",
+            "THEORY;ARTIFICE;1"
+          ]
+        },
+        {
+          "text": "avaritia.research.crystal_matrix_jar.complete.text",
+          "recipes": [
+            "avaritia:crystal_matrix_jar"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AVARITIA_NEUTRONIUM_JAR",
+      "name": "avaritia.research.neutronium_jar.title",
+      "category": "ALCHEMY",
+      "icons": [
+        "avaritia:neutronium_jar"
+      ],
+      "parents": [
+        "AVARITIA_CRYSTAL_MATRIX_JAR"
+      ],
+      "location": [
+        6,
+        -6
+      ],
+      "stages": [
+        {
+          "text": "avaritia.research.neutronium_jar.text",
+          "required_knowledge": [
+            "THEORY;ALCHEMY;2",
+            "THEORY;ARTIFICE;1"
+          ]
+        },
+        {
+          "text": "avaritia.research.neutronium_jar.complete.text",
+          "recipes": [
+            "avaritia:neutronium_jar"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AVARITIA_INFINITY_JAR",
+      "name": "avaritia.research.infinity_jar.title",
+      "category": "ALCHEMY",
+      "icons": [
+        "avaritia:infinity_jar"
+      ],
+      "parents": [
+        "AVARITIA_NEUTRONIUM_JAR"
+      ],
+      "location": [
+        8,
+        -6
+      ],
+      "stages": [
+        {
+          "text": "avaritia.research.infinity_jar.text",
+          "required_knowledge": [
+            "THEORY;ALCHEMY;3",
+            "THEORY;ARTIFICE;2",
+            "THEORY;ELDRITCH;1"
+          ]
+        },
+        {
+          "text": "avaritia.research.infinity_jar.complete.text",
+          "recipes": [
+            "avaritia:infinity_jar"
+          ]
+        }
+      ]
     }
   ]
 }

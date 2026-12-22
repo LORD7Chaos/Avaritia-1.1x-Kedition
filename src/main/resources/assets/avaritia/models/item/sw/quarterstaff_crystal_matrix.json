@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/staff",
+  "textures": {
+    "layer0": "avaritia:items/sw/quarterstaff_crystal_matrix"
+  }
+}

@@ -210,23 +210,22 @@ public class AvaritiaEventHandler {
    @SideOnly(Side.CLIENT)
    @SubscribeEvent
    public void onTooltip(ItemTooltipEvent event) {
-      if (event.getItemStack().getItem() instanceof ItemSwordInfinity) {
-         for (int x = 0; x < event.getToolTip().size(); x++) {
-            if (((String)event.getToolTip().get(x)).contains(I18n.translateToLocal("attribute.name.generic.attackDamage"))
-               || ((String)event.getToolTip().get(x)).contains(I18n.translateToLocal("Attack Damage"))) {
-               event.getToolTip()
-                  .set(
-                     x,
-                     " "
-                        + TextUtils.makeFabulous(I18n.translateToLocal("tip.infinity"))
-                        + " "
-                        + TextFormatting.GRAY
-                        + I18n.translateToLocal("attribute.name.generic.attackDamage")
-                  );
-               return;
-            }
+      net.minecraft.item.Item item = event.getItemStack().getItem();
+      if (!(item instanceof ItemSwordInfinity) && !(item instanceof morph.avaritia.api.IInfiniteDamage)) {
+         return;
+      }
+
+      String damage = I18n.translateToLocal("attribute.name.generic.attackDamage");
+      String line = " " + TextUtils.makeFabulous(I18n.translateToLocal("tip.infinity")) + " " + TextFormatting.GRAY + damage;
+      List<String> tooltip = event.getToolTip();
+      for (int x = 0; x < tooltip.size(); x++) {
+         String text = TextFormatting.getTextWithoutFormattingCodes(tooltip.get(x)).trim();
+         if (!text.isEmpty() && Character.isDigit(text.charAt(0)) && text.endsWith(damage)) {
+            tooltip.set(x, line);
+            return;
          }
       }
+      tooltip.add(Math.min(1, tooltip.size()), line);
    }
 
    @SubscribeEvent

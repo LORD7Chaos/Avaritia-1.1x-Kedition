@@ -28,13 +28,20 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 
-public final class GuiInfinityChest extends GuiAvaritiaddonsChest<TileEntityInfinityChest>
+public class GuiInfinityChest extends GuiAvaritiaddonsChest<TileEntityInfinityChest>
 {
 	private final NumberFormat numberFormat;
 
 	public GuiInfinityChest(@Nonnull final WContainer<TileEntityInfinityChest> wContainer)
 	{
 		super(wContainer);
+		final String lang = Minecraft.getMinecraft().gameSettings.language;
+		this.numberFormat = NumberFormat.getInstance(new Locale(lang.substring(0, 1), lang.substring(3, 4)));
+	}
+
+	protected GuiInfinityChest(@Nonnull final WContainer<TileEntityInfinityChest> wContainer, @Nonnull final net.minecraft.util.ResourceLocation texture)
+	{
+		super(wContainer, texture);
 		final String lang = Minecraft.getMinecraft().gameSettings.language;
 		this.numberFormat = NumberFormat.getInstance(new Locale(lang.substring(0, 1), lang.substring(3, 4)));
 	}

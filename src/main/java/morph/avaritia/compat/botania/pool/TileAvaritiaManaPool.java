@@ -15,7 +15,7 @@ import vazkii.botania.client.core.handler.HUDHandler;
 import vazkii.botania.common.block.tile.mana.TilePool;
 
 public abstract class TileAvaritiaManaPool extends TilePool {
-    private final int capacity;
+    private int capacity;
     private final String displayNameKey;
     private final net.minecraft.block.Block displayBlock;
 
@@ -39,6 +39,9 @@ public abstract class TileAvaritiaManaPool extends TilePool {
 
     @Override
     public void readPacketNBT(NBTTagCompound tag) {
+        if (world != null && world.isRemote && tag.getInteger("manaCap") > 0) {
+            capacity = tag.getInteger("manaCap");
+        }
         NBTTagCompound copy = tag.copy();
         copy.setInteger("mana", Math.max(0, Math.min(capacity, tag.getInteger("mana"))));
         copy.setInteger("manaCap", capacity);

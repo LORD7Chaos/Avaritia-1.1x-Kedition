@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "north": "avaritia:blocks/thaumcraft/infinity_smelter_front_off",
+    "south": "avaritia:blocks/thaumcraft/infinity_smelter_side",
+    "east": "avaritia:blocks/thaumcraft/infinity_smelter_side",
+    "west": "avaritia:blocks/thaumcraft/infinity_smelter_side",
+    "up": "avaritia:blocks/thaumcraft/infinity_smelter_top",
+    "down": "avaritia:blocks/thaumcraft/infinity_smelter_side",
+    "particle": "avaritia:blocks/thaumcraft/infinity_smelter_side"
+  }
+}

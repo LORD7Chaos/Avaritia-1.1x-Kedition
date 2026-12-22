@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/scythe_wood",
+  "textures": {
+    "layer0": "avaritia:items/sw/scythe_infinity"
+  }
+}

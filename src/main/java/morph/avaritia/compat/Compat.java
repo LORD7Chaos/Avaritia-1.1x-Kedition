@@ -11,6 +11,10 @@ public class Compat {
    public static boolean tweak = Loader.isModLoaded("crafftteaker");
    public static boolean ae2 = Loader.isModLoaded("appliedenergistics2") && ConfigHandler.ae2;
    public static boolean thaumic = Loader.isModLoaded("thaumcraft") && ConfigHandler.thaumic;
+   public static boolean farmers = Loader.isModLoaded("farmersdelight") && ConfigHandler.farmersDelight;
+   public static boolean spartan = Loader.isModLoaded("spartanweaponry") && ConfigHandler.spartanWeaponry;
+   public static boolean thermal = Loader.isModLoaded("thermalexpansion") && Loader.isModLoaded("mixinbooter")
+         && ConfigHandler.thermalExpansion;
    public static boolean botan = Loader.isModLoaded("botania") && ConfigHandler.botan;
    public static boolean blood = Loader.isModLoaded("bloodmagic") && ConfigHandler.blood;
    public static boolean forestry = Loader.isModLoaded("forestry") && ConfigHandler.forestry;

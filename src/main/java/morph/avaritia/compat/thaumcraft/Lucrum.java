@@ -18,6 +18,8 @@ import thaumcraft.api.items.ItemsTC;
 public class Lucrum {
    public static Aspect ULTRA_DEATH;
    public static BlockInfinityRunicMatrix infinityRunicMatrix;
+   public static final java.util.List<BlockAvaritiaJar> jars = new java.util.ArrayList<>();
+   public static final java.util.List<BlockAvaritiaSmelter> smelters = new java.util.ArrayList<>();
 
    public static void preInit() throws Compat.ItemNotFoundException {
       ULTRA_DEATH = new Aspect(
@@ -27,6 +29,20 @@ public class Lucrum {
       ModItems.extremely_primordial_pearl = ModItems.registerItem(new ItemBigPearl());
       ModItems.crystal_studded_cosmic_neutronium_caster = ModItems.registerItem(new ItemCrystalCaster());
       OreDictionary.registerOre("pearlExtreme", ModItems.extremely_primordial_pearl);
+      for (SmelterTier tier : SmelterTier.values()) {
+         BlockAvaritiaSmelter smelter = ModBlocks.registerBlock(new BlockAvaritiaSmelter(tier));
+         ModBlocks.registerItemBlock(smelter);
+         smelters.add(smelter);
+      }
+      net.minecraftforge.fml.common.registry.GameRegistry.registerTileEntity(TileAvaritiaSmelter.class,
+         new ResourceLocation("avaritia", "smelter"));
+      for (JarTier tier : JarTier.values()) {
+         BlockAvaritiaJar jar = ModBlocks.registerBlock(new BlockAvaritiaJar(tier));
+         ModBlocks.registerItem(new ItemAvaritiaJar(jar).setRegistryName(jar.getRegistryName()));
+         jars.add(jar);
+      }
+      net.minecraftforge.fml.common.registry.GameRegistry.registerTileEntity(TileAvaritiaJar.class,
+         new ResourceLocation("avaritia", "jar"));
       infinityRunicMatrix = ModBlocks.registerBlock(new BlockInfinityRunicMatrix());
       ModBlocks.registerItemBlock(infinityRunicMatrix);
       net.minecraftforge.fml.common.registry.GameRegistry.registerTileEntity(TileInfinityRunicMatrix.class,
@@ -131,7 +147,43 @@ public class Lucrum {
       );
    }
 
+   private static void smelterRecipe(SmelterTier tier, int vis, ItemStack previous, Object ingot) {
+      BlockAvaritiaSmelter smelter = smelters.get(tier.ordinal());
+      ThaumcraftApi.addArcaneCraftingRecipe(
+         smelter.getRegistryName(),
+         new thaumcraft.api.crafting.ShapedArcaneRecipe(
+            new ResourceLocation(""), "AVARITIA_" + tier.name() + "_SMELTER", vis, new AspectList().add(Aspect.FIRE, 4),
+            new ItemStack(smelter), "BFB", "IGI", "III",
+            'B', "plateBrass",
+            'F', previous,
+            'G', new ItemStack(BlocksTC.metalAlchemicalAdvanced),
+            'I', ingot
+         )
+      );
+   }
+
+   private static void jarRecipe(JarTier tier, int vis, ItemStack previous, Object ingot) {
+      BlockAvaritiaJar jar = jars.get(tier.ordinal());
+      ThaumcraftApi.addArcaneCraftingRecipe(
+         jar.getRegistryName(),
+         new thaumcraft.api.crafting.ShapedArcaneRecipe(
+            new ResourceLocation(""), "AVARITIA_" + tier.name() + "_JAR", vis, new AspectList().add(Aspect.WATER, 2),
+            new ItemStack(jar), "GSG", "IJI", "GIG",
+            'G', "paneGlass",
+            'S', "slabWood",
+            'J', previous,
+            'I', ingot
+         )
+      );
+   }
+
    public static void initRecipes() throws Compat.ItemNotFoundException {
+      jarRecipe(JarTier.CRYSTAL_MATRIX, 150, new ItemStack(BlocksTC.jarNormal), "ingotCrystalMatrix");
+      jarRecipe(JarTier.NEUTRONIUM, 300, new ItemStack(jars.get(0)), "ingotCosmicNeutronium");
+      jarRecipe(JarTier.INFINITY, 600, new ItemStack(jars.get(1)), "ingotInfinity");
+      smelterRecipe(SmelterTier.CRYSTAL_MATRIX, 750, new ItemStack(BlocksTC.smelterVoid), "ingotCrystalMatrix");
+      smelterRecipe(SmelterTier.NEUTRONIUM, 1000, new ItemStack(smelters.get(0)), "ingotCosmicNeutronium");
+      smelterRecipe(SmelterTier.INFINITY, 1250, new ItemStack(smelters.get(1)), "ingotInfinity");
       ExtremeCraftingManager.addRecipe(
          "infinity_caster",
          new ItemStack(ModItems.crystal_studded_cosmic_neutronium_caster, 1),

@@ -1,0 +1,35 @@
+{
+  "parent": "avaritia:block/thaumcraft/crystal_matrix_jar",
+  "overrides": [
+    {
+      "predicate": {
+        "fill": 0
+      },
+      "model": "avaritia:block/thaumcraft/crystal_matrix_jar"
+    },
+    {
+      "predicate": {
+        "fill": 1
+      },
+      "model": "avaritia:block/thaumcraft/crystal_matrix_jar_25"
+    },
+    {
+      "predicate": {
+        "fill": 2
+      },
+      "model": "avaritia:block/thaumcraft/crystal_matrix_jar_50"
+    },
+    {
+      "predicate": {
+        "fill": 3
+      },
+      "model": "avaritia:block/thaumcraft/crystal_matrix_jar_75"
+    },
+    {
+      "predicate": {
+        "fill": 4
+      },
+      "model": "avaritia:block/thaumcraft/crystal_matrix_jar_100"
+    }
+  ]
+}

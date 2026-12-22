@@ -1,2 +1,2 @@
-Place compatible 1.12.2 API/development JARs here: CodeChickenLib, Blood Magic, Botania, Tails, CraftTweaker, JEI, Thaumcraft.
+Place compatible 1.12.2 API/development JARs here: CodeChickenLib, Blood Magic, Botania, Tails, CraftTweaker, JEI, Thaumcraft, Farmer's Delight Legacy (release jar, 1.1.8 or newer), Spartan Weaponry (release jar, 1.6.1), CoFH Core, Redstone Flux, Thermal Foundation and Thermal Expansion.
 These files are not bundled into the resulting mod. Prefer matching dev/deobfuscated jars; normal obfuscated release jars may not compile.

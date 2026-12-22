@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "avaritia:blocks/fd/infinity_cabinet_side",
+    "up": "avaritia:blocks/fd/infinity_cabinet_front",
+    "north": "avaritia:blocks/fd/infinity_cabinet_side",
+    "south": "avaritia:blocks/fd/infinity_cabinet_side",
+    "west": "avaritia:blocks/fd/infinity_cabinet_side",
+    "east": "avaritia:blocks/fd/infinity_cabinet_side",
+    "particle": "avaritia:blocks/fd/infinity_cabinet_side"
+  }
+}

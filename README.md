@@ -14,6 +14,8 @@ This version, developed by Lord_Chaos, introduces new equipment, machines, singu
 
 - [Avaritia 1.1x Unofficial](https://www.curseforge.com/minecraft/mc-mods/avaritia-1-1x-unofficial) - cosmic rendering for Infinity weapons.
 - [Avaritia Furnace](https://www.curseforge.com/minecraft/mc-mods/avaritia-furnace) - inspiration for the Infinity Furnace, with independently developed functionality and custom textures.
+- Avaritia's Delight by cu6 (MIT, see `licenses/MIT-Avaritias-Delight.txt`) - ported to 1.12.2 as the optional Farmer's Delight integration.
+- [Spartan Weaponry](https://www.curseforge.com/minecraft/mc-mods/spartan-weaponry) by ObliviousSpartan (Apache 2.0, see `licenses/Apache-2.0-SpartanWeaponry.txt`) - weapon textures and models recoloured for the optional integration.
 
 ## Requirements
 

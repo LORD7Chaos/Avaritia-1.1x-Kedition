@@ -1,0 +1,9 @@
+{
+  "parent": "thaumcraft:block/jar_normal_25",
+  "textures": {
+    "side": "avaritia:blocks/thaumcraft/crystal_matrix_jar_side",
+    "top": "avaritia:blocks/thaumcraft/crystal_matrix_jar_top",
+    "bottom": "avaritia:blocks/thaumcraft/crystal_matrix_jar_bottom",
+    "particle": "avaritia:blocks/thaumcraft/crystal_matrix_jar_side"
+  }
+}

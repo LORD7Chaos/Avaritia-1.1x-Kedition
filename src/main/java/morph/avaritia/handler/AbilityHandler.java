@@ -10,7 +10,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.event.entity.EntityEvent.EntityConstructing;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
@@ -35,97 +34,54 @@ public class AbilityHandler {
    @SubscribeEvent
    public void updateAbilities(LivingUpdateEvent event) {
       if (event.getEntity() instanceof EntityPlayer) {
-         EntityLivingBase entity = event.getEntityLiving();
-         String key = entity.getCachedUniqueIdString() + "|" + entity.world.isRemote;
-         boolean hasHelmet = isPlayerWearing(event.getEntityLiving(), EntityEquipmentSlot.HEAD, item -> item instanceof ItemArmorInfinity);
-         boolean hasChestplate = isPlayerWearing(event.getEntityLiving(), EntityEquipmentSlot.CHEST, item -> item instanceof ItemArmorInfinity);
-         boolean hasLeggings = isPlayerWearing(event.getEntityLiving(), EntityEquipmentSlot.LEGS, item -> item instanceof ItemArmorInfinity);
-         boolean hasBoots = isPlayerWearing(event.getEntityLiving(), EntityEquipmentSlot.FEET, item -> item instanceof ItemArmorInfinity);
-         if (hasHelmet) {
-            entitiesWithHelmets.add(key);
-            handleHelmetStateChange(entity, true);
+         EntityPlayer player = (EntityPlayer)event.getEntity();
+         String key = key(player);
+         update(entitiesWithHelmets, key, isWearingInfinity(player, EntityEquipmentSlot.HEAD));
+         boolean chestplate = isWearingInfinity(player, EntityEquipmentSlot.CHEST);
+         update(entitiesWithChestplates, key, chestplate);
+         handleChestplateStateChange(player, key, chestplate);
+         update(entitiesWithLeggings, key, isWearingInfinity(player, EntityEquipmentSlot.LEGS));
+         boolean boots = isWearingInfinity(player, EntityEquipmentSlot.FEET);
+         handleBootsStateChange(player, key, boots);
+         if (boots) {
+            tickBootsAbilities(player);
          }
+      }
+   }
 
-         if (!hasHelmet) {
-            entitiesWithHelmets.remove(key);
-            handleHelmetStateChange(entity, false);
-         }
+   private static String key(EntityLivingBase entity) {
+      return entity.getCachedUniqueIdString() + "|" + entity.world.isRemote;
+   }
 
-         if (hasChestplate) {
-            entitiesWithChestplates.add(key);
-            handleChestplateStateChange(entity, true);
-         }
+   private static boolean isWearingInfinity(EntityLivingBase entity, EntityEquipmentSlot slot) {
+      return entity.getItemStackFromSlot(slot).getItem() instanceof ItemArmorInfinity;
+   }
 
-         if (!hasChestplate) {
-            entitiesWithChestplates.remove(key);
-            handleChestplateStateChange(entity, false);
-         }
-
-         if (hasLeggings) {
-            entitiesWithLeggings.add(key);
-            handleLeggingsStateChange(entity, true);
-         }
-
-         if (!hasLeggings) {
-            entitiesWithLeggings.remove(key);
-            handleLeggingsStateChange(entity, false);
-         }
-
-         if (hasBoots) {
-            handleBootsStateChange(entity);
-            entitiesWithBoots.add(key);
-         }
-
-         if (!hasBoots) {
-            handleBootsStateChange(entity);
-            entitiesWithBoots.remove(key);
-         }
-
-         if (entitiesWithHelmets.contains(key)) {
-            tickHelmetAbilities(entity);
-         }
-
-         if (entitiesWithChestplates.contains(key)) {
-            tickChestplateAbilities(entity);
-         }
-
-         if (entitiesWithLeggings.contains(key)) {
-            tickLeggingsAbilities(entity);
-         }
-
-         if (entitiesWithBoots.contains(key)) {
-            tickBootsAbilities(entity);
-         }
+   private static void update(Set<String> set, String key, boolean wearing) {
+      if (wearing) {
+         set.add(key);
+      } else {
+         set.remove(key);
       }
    }
 
    private static void stripAbilities(EntityLivingBase entity) {
-      String key = entity.getCachedUniqueIdString() + "|" + entity.world.isRemote;
-      if (entitiesWithHelmets.remove(key)) {
-         handleHelmetStateChange(entity, false);
-      }
-
+      String key = key(entity);
+      entitiesWithHelmets.remove(key);
       if (entitiesWithChestplates.remove(key)) {
-         handleChestplateStateChange(entity, false);
+         handleChestplateStateChange(entity, key, false);
       }
 
-      if (entitiesWithLeggings.remove(key)) {
-         handleLeggingsStateChange(entity, false);
-      }
-
+      entitiesWithLeggings.remove(key);
       if (entitiesWithBoots.remove(key)) {
-         handleBootsStateChange(entity);
+         handleBootsStateChange(entity, key, isWearingInfinity(entity, EntityEquipmentSlot.FEET));
       }
    }
 
-   private static void handleHelmetStateChange(EntityLivingBase entity, boolean isNew) {
-   }
-
-   private static void handleChestplateStateChange(EntityLivingBase entity, boolean isNew) {
-      String key = entity.getCachedUniqueIdString() + "|" + entity.world.isRemote;
+   private static void handleChestplateStateChange(EntityLivingBase entity, String key, boolean wearing) {
       if (entity instanceof EntityPlayer) {
          EntityPlayer player = (EntityPlayer)entity;
-         if (isNew) {
+         if (wearing) {
             player.capabilities.allowFlying = true;
             entitiesWithFlight.add(key);
          } else if (!player.isSpectator() && !player.capabilities.isCreativeMode && entitiesWithFlight.contains(key)) {
@@ -136,30 +92,13 @@ public class AbilityHandler {
       }
    }
 
-   private static void handleLeggingsStateChange(EntityLivingBase entity, boolean isNew) {
-   }
-
-   private static void handleBootsStateChange(EntityLivingBase entity) {
-      String temp_key = entity.getCachedUniqueIdString() + "|" + entity.world.isRemote;
-      boolean hasBoots = isPlayerWearing(entity, EntityEquipmentSlot.FEET, item -> item instanceof ItemArmorInfinity);
-      if (hasBoots) {
+   private static void handleBootsStateChange(EntityLivingBase entity, String key, boolean wearing) {
+      if (wearing) {
          entity.stepHeight = 1.0625F;
-         if (!entitiesWithBoots.contains(temp_key)) {
-            entitiesWithBoots.add(temp_key);
-         }
-      } else if (entitiesWithBoots.contains(temp_key)) {
+         entitiesWithBoots.add(key);
+      } else if (entitiesWithBoots.remove(key)) {
          entity.stepHeight = 0.5F;
-         entitiesWithBoots.remove(temp_key);
       }
-   }
-
-   private static void tickHelmetAbilities(EntityLivingBase entity) {
-   }
-
-   private static void tickChestplateAbilities(EntityLivingBase entity) {
-   }
-
-   private static void tickLeggingsAbilities(EntityLivingBase entity) {
    }
 
    private static void tickBootsAbilities(EntityLivingBase entity) {
@@ -183,7 +122,7 @@ public class AbilityHandler {
    @SubscribeEvent
    public void jumpBoost(LivingJumpEvent event) {
       EntityLivingBase entity = event.getEntityLiving();
-      if (entitiesWithBoots.contains(entity.getCachedUniqueIdString() + "|" + entity.world.isRemote)) {
+      if (entitiesWithBoots.contains(key(entity))) {
          entity.motionY += 0.4F;
       }
    }
@@ -206,12 +145,6 @@ public class AbilityHandler {
    @SubscribeEvent
    public void onPlayerLoggedIn(PlayerLoggedInEvent event) {
       stripAbilities(event.player);
-   }
-
-   @SubscribeEvent
-   public void entityContstructedEvent(EntityConstructing event) {
-      if (event.getEntity() instanceof EntityLivingBase) {
-      }
    }
 
    @SubscribeEvent

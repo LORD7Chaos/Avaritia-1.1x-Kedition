@@ -34,7 +34,7 @@ public abstract class TileEntityAvaritiaddonsChest extends WTileEntity implement
 	protected abstract ResourceLocation getTexture();
 
 	@Override
-	public final void update()
+	public void update()
 	{
 		int x = this.pos.getX();
 		int y = this.pos.getY();

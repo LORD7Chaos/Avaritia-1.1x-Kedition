@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "avaritia:items/fd/slice_of_endest_pie"
+  }
+}

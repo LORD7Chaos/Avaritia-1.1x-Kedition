@@ -1,0 +1,158 @@
+{
+  "parent": "farmersdelight:block/pie_slice3",
+  "textures": {
+    "0": "avaritia:blocks/fd/endest_pie_inner",
+    "1": "avaritia:blocks/fd/endest_pie_top",
+    "2": "avaritia:blocks/fd/star_pie_bottom",
+    "3": "avaritia:blocks/fd/star_pie_side",
+    "4": "avaritia:blocks/fd/star_pie_ring",
+    "particle": "avaritia:blocks/fd/endest_pie_inner"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            8,
+            16
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            8,
+            12,
+            14,
+            16
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            8,
+            12,
+            14,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            8,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8,
+            14,
+            2,
+            8
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            8,
+            8,
+            14,
+            14
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          3,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            15,
+            1
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            15,
+            1
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            15,
+            1
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            15,
+            1
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#4"
+        }
+      }
+    }
+  ]
+}

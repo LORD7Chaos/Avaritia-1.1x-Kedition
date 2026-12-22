@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_top",
+    "up": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_top",
+    "north": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_side",
+    "south": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_side",
+    "west": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_side",
+    "east": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_side",
+    "particle": "avaritia:blocks/fd/neutronium/neutronium_hay_bale_side"
+  }
+}

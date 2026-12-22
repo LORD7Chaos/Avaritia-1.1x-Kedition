@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/caestus",
+  "textures": {
+    "0": "avaritia:items/sw/caestus_neutronium_model"
+  }
+}

@@ -1,7 +1,7 @@
 package morph.avaritia.compat.thaumcraft;
 
+import morph.avaritia.compat.CompatTabs;
 import java.util.List;
-import morph.avaritia.Avaritia;
 import morph.avaritia.api.registration.IModelRegister;
 import morph.avaritia.init.ModItems;
 import morph.avaritia.util.TextUtils;
@@ -32,6 +32,7 @@ import thaumcraft.common.items.casters.ItemFocus;
 public class ItemCrystalCaster extends ItemCaster implements IModelRegister {
    public ItemCrystalCaster() {
       super("crystal_caster", 0);
+      setCreativeTab(CompatTabs.THAUMCRAFT);
    }
 
    public boolean consumeVis(ItemStack is, EntityPlayer player, float amount, boolean crafting, boolean sim) {
@@ -77,7 +78,7 @@ public class ItemCrystalCaster extends ItemCaster implements IModelRegister {
    }
 
    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-      if (tab == Avaritia.tab || tab == CreativeTabs.SEARCH) {
+      if (tab == CompatTabs.THAUMCRAFT || tab == CreativeTabs.SEARCH) {
          items.add(new ItemStack(this));
       }
    }

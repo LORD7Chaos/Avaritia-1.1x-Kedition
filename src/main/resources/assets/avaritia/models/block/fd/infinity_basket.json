@@ -1,0 +1,9 @@
+{
+  "parent": "farmersdelight:block/basket",
+  "textures": {
+    "bottom": "avaritia:blocks/fd/infinity_basket_bottom",
+    "handle": "avaritia:blocks/fd/infinity_basket_handle",
+    "side": "avaritia:blocks/fd/infinity_basket_side",
+    "top": "avaritia:blocks/fd/infinity_basket_top"
+  }
+}

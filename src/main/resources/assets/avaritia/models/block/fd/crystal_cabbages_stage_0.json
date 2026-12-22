@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "avaritia:blocks/fd/crystal/crystal_cabbages_stage_0"
+  }
+}

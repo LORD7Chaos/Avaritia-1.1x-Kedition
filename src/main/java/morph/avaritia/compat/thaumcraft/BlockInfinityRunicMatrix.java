@@ -1,6 +1,6 @@
 package morph.avaritia.compat.thaumcraft;
 
-import morph.avaritia.Avaritia;
+import morph.avaritia.compat.CompatTabs;
 import morph.avaritia.api.registration.IModelRegister;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.SoundType;
@@ -24,7 +24,7 @@ public class BlockInfinityRunicMatrix extends BlockContainer implements IModelRe
         super(Material.ROCK);
         setRegistryName("avaritia", "infinity_runic_matrix");
         setTranslationKey("avaritia.infinity_runic_matrix");
-        setCreativeTab(Avaritia.tab);
+        setCreativeTab(CompatTabs.THAUMCRAFT);
         setHardness(2.0F);
         setResistance(20.0F);
         setSoundType(SoundType.STONE);

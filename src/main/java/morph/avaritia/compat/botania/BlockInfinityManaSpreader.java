@@ -10,7 +10,7 @@
  */
 package morph.avaritia.compat.botania;
 
-import morph.avaritia.Avaritia;
+import morph.avaritia.compat.CompatTabs;
 import morph.avaritia.api.registration.IModelRegister;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -57,7 +57,7 @@ public class BlockInfinityManaSpreader extends Block implements IWandable, IWand
         super(Material.WOOD);
         setRegistryName("avaritia", "infinity_mana_spreader");
         setTranslationKey("avaritia.infinity_mana_spreader");
-        setCreativeTab(Avaritia.tab);
+        setCreativeTab(CompatTabs.BOTANIA);
         setHardness(2.0F);
         setSoundType(SoundType.WOOD);
     }

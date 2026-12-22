@@ -1,0 +1,11 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "north": "avaritia:blocks/fd/crop_extractor",
+    "east": "avaritia:blocks/fd/crop_extractor_left",
+    "south": "avaritia:blocks/fd/crop_extractor_behind",
+    "west": "avaritia:blocks/fd/crop_extractor_right",
+    "up": "avaritia:blocks/fd/crop_extractor_top",
+    "particle": "avaritia:blocks/fd/crop_extractor_top"
+  }
+}

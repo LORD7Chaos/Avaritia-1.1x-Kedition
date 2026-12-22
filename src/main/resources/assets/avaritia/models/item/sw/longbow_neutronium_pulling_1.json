@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/longbow_wood_pulling_1",
+  "textures": {
+    "layer0": "avaritia:items/sw/longbow_neutronium_pulling_1"
+  }
+}

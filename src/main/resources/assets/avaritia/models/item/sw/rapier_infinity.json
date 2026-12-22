@@ -1,0 +1,6 @@
+{
+  "parent": "spartanweaponry:item/rapier_wood",
+  "textures": {
+    "layer0": "avaritia:items/sw/rapier_infinity"
+  }
+}
