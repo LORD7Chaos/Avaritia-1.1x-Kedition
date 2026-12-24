@@ -15,6 +15,7 @@ public class Compat {
    public static boolean spartan = Loader.isModLoaded("spartanweaponry") && ConfigHandler.spartanWeaponry;
    public static boolean thermal = Loader.isModLoaded("thermalexpansion") && Loader.isModLoaded("mixinbooter")
          && ConfigHandler.thermalExpansion;
+   public static boolean enderio = Loader.isModLoaded("enderio") && ConfigHandler.enderIO;
    public static boolean botan = Loader.isModLoaded("botania") && ConfigHandler.botan;
    public static boolean blood = Loader.isModLoaded("bloodmagic") && ConfigHandler.blood;
    public static boolean forestry = Loader.isModLoaded("forestry") && ConfigHandler.forestry;

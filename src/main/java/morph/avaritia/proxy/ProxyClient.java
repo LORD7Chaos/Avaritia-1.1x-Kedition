@@ -145,6 +145,9 @@ public class ProxyClient extends Proxy {
       if (morph.avaritia.compat.Compat.thermal) {
          morph.avaritia.compat.thermal.client.ThermalClient.preInit();
       }
+      if (morph.avaritia.compat.Compat.enderio) {
+         morph.avaritia.compat.enderio.client.EnderIOClient.preInit();
+      }
       this.registerRenderers();
       PacketCustom.assignHandler("avaritia", new ClientPacketHandler());
    }

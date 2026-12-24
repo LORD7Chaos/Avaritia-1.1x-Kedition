@@ -27,6 +27,17 @@ public class ConfigHandler {
    public static boolean clay = true;
    public static boolean cosmicCustomColour = false;
    public static int cosmicColour = 0xFFFFFF;
+   public static int cosmicTextures = 8;
+   public static boolean enderIO = true;
+   public static final float[] enderIOBallGrinding = {2.0F, 3.0F, 5.0F};
+   public static final float[] enderIOBallChance = {2.5F, 3.5F, 5.0F};
+   public static final float[] enderIOBallPower = {0.6F, 0.4F, 0.2F};
+   public static final int[] enderIOBallDurability = {200000, 1000000, 10000000};
+   public static final float[] enderIOCapacitorLevel = {6.0F, 7.5F, 9.0F};
+   public static final int[] enderIOConduitEnergy = {100000, 500000, 2500000};
+   public static final int[] enderIOConduitFluidExtract = {1000, 4000, 16000};
+   public static final int[] enderIOConduitFluidMaxIO = {4000, 16000, 64000};
+   public static final int[] enderIOConduitItemSpeed = {4, 8, 16};
    public static int modifier = 0;
    public static int multiplier = 0;
    public static boolean ae2 = true;
@@ -41,6 +52,9 @@ public class ConfigHandler {
    public static int crystalMatrixPoolMana = 10000000;
    public static int neutroniumPoolMana = 100000000;
    public static int infinityPoolMana = 1000000000;
+   public static double crystalMatrixKitSpeed = 2.0D;
+   public static double neutroniumKitSpeed = 4.0D;
+   public static double infinityKitSpeed = 8.0D;
 
    public static void init(File file) {
       config = new ConfigFile(file, false);
@@ -105,11 +119,18 @@ public class ConfigHandler {
       blood = general.getTag("blood").setDefaultBoolean(true).getBoolean();
       te = general.getTag("te").setDefaultBoolean(true).getBoolean();
       forestry = general.getTag("forestry").setDefaultBoolean(true).getBoolean();
+      enderIO = config.getTag("compat").getTag("enderIO").setDefaultBoolean(true).getBoolean();
+      loadEnderIO();
       general = config.getTag("mana_pools");
       general.setComment("Mana capacity of the Avaritia mana pools, from 1000 to 2147483647. A pool holding more than the new capacity loses the excess. A vanilla Botania pool holds 1000000.");
       crystalMatrixPoolMana = Math.max(1000, general.getTag("crystal_matrix_capacity").setDefaultInt(10000000).getInt());
       neutroniumPoolMana = Math.max(1000, general.getTag("neutronium_capacity").setDefaultInt(100000000).getInt());
       infinityPoolMana = Math.max(1000, general.getTag("infinity_capacity").setDefaultInt(1000000000).getInt());
+      general = config.getTag("thermal_upgrades");
+      general.setComment("Speed of Thermal Expansion machines and dynamos with an Avaritia upgrade kit, as a multiplier of their Resonant speed, from 1.0 to 1000.0. Each value is the total, they do not stack. Restart the game after changing.");
+      crystalMatrixKitSpeed = decimal(general.getTag("crystal_matrix_speed").setDefaultString("2.0").getString(), 2.0D, 1.0D, 1000.0D);
+      neutroniumKitSpeed = decimal(general.getTag("neutronium_speed").setDefaultString("4.0").getString(), 4.0D, 1.0D, 1000.0D);
+      infinityKitSpeed = decimal(general.getTag("infinity_speed").setDefaultString("8.0").getString(), 8.0D, 1.0D, 1000.0D);
       general = config.getTag("balance");
       general.setComment("Balance modifications for the Compressor.");
       tag = general.getTag("cost_modifier");
@@ -126,6 +147,49 @@ public class ConfigHandler {
       tag = general.getTag("colour");
       tag.setComment("Colour of the cosmic render as a hex RRGGBB value, e.g. FF0000 for red, 00FFFF for cyan. Needs custom_colour.");
       cosmicColour = tag.setDefaultHex(0x7F3FFF).getHex() & 0xFFFFFF;
+      tag = general.getTag("textures");
+      tag.setComment("How many of the star textures the cosmic render uses, from 1 (only cosmic_0) to 16 (cosmic_0 to cosmic_15). The number of stars stays the same.");
+      cosmicTextures = Math.max(1, Math.min(16, tag.setDefaultInt(8).getInt()));
       config.save();
+   }
+
+   private static void loadEnderIO() {
+      ConfigTag section = config.getTag("enderio");
+      section.setComment("Ender IO grinding balls and capacitors. Ball multipliers go from 0.01 to 5.0, power below 1.0 saves energy. Capacitor levels go from 1.0 to 9.9 (Basic 1, Ender 3, Stellar 5). Restart the game after changing.");
+      String[] names = {"crystal_matrix", "neutronium", "infinity"};
+      for (int i = 0; i < names.length; i++) {
+         String ball = names[i] + "_ball_";
+         enderIOBallGrinding[i] = ballValue(section.getTag(ball + "grinding"), enderIOBallGrinding[i]);
+         enderIOBallChance[i] = ballValue(section.getTag(ball + "chance"), enderIOBallChance[i]);
+         enderIOBallPower[i] = ballValue(section.getTag(ball + "power"), enderIOBallPower[i]);
+         enderIOBallDurability[i] = Math.max(1, section.getTag(ball + "durability").setDefaultInt(enderIOBallDurability[i]).getInt());
+         String level = section.getTag(names[i] + "_capacitor_level").setDefaultString(String.valueOf(enderIOCapacitorLevel[i])).getString();
+         enderIOCapacitorLevel[i] = (float) decimal(level, enderIOCapacitorLevel[i], 1.0D, 9.9D);
+         String conduit = names[i] + "_conduit_";
+         enderIOConduitEnergy[i] = positive(section.getTag(conduit + "energy_per_tick"), enderIOConduitEnergy[i], 1000000000);
+         enderIOConduitFluidExtract[i] = positive(section.getTag(conduit + "fluid_extract_per_tick"), enderIOConduitFluidExtract[i], 1000000000);
+         enderIOConduitFluidMaxIO[i] = positive(section.getTag(conduit + "fluid_max_io_per_tick"), enderIOConduitFluidMaxIO[i], 1000000000);
+         enderIOConduitItemSpeed[i] = positive(section.getTag(conduit + "item_speed_multiplier"), enderIOConduitItemSpeed[i], 64);
+      }
+   }
+
+   private static int positive(ConfigTag tag, int fallback, int max) {
+      return Math.max(1, Math.min(max, tag.setDefaultInt(fallback).getInt()));
+   }
+
+   private static float ballValue(ConfigTag tag, float fallback) {
+      String text = tag.setDefaultString(String.valueOf(fallback)).getString();
+      return (float) decimal(text, fallback, 0.01D, 5.0D);
+   }
+
+   private static double decimal(String text, double fallback, double min, double max) {
+      double value;
+      try {
+         value = Double.parseDouble(text.trim().replace(',', '.'));
+      } catch (NumberFormatException e) {
+         Lumberjack.log(Level.WARN, "Invalid number '" + text + "', using " + fallback);
+         return fallback;
+      }
+      return Double.isNaN(value) ? fallback : Math.max(min, Math.min(max, value));
    }
 }

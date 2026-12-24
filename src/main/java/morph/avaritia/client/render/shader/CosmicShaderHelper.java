@@ -34,6 +34,8 @@ public class CosmicShaderHelper {
          ARBShaderObjects.glUniform1fARB(lightmix, 0.2F);
          int uvs = ARBShaderObjects.glGetUniformLocationARB(shader, "cosmicuvs");
          ARBShaderObjects.glUniformMatrix2ARB(uvs, false, AvaritiaClientEventHandler.cosmicUVs);
+         int textures = ARBShaderObjects.glGetUniformLocationARB(shader, "cosmicTextures");
+         ARBShaderObjects.glUniform1iARB(textures, ConfigHandler.cosmicTextures);
          int s = ARBShaderObjects.glGetUniformLocationARB(shader, "externalScale");
          ARBShaderObjects.glUniform1fARB(s, scale);
          int tint = ARBShaderObjects.glGetUniformLocationARB(shader, "cosmicTint");

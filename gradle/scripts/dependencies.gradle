@@ -36,7 +36,7 @@ configurations {
 dependencies {
     // Put compatible Minecraft 1.12.2 development/API jars in libs/.
     // Compile against them without bundling other mods into Avaritia.
-    compileOnly fileTree(dir: "libs", include: ["*.jar"], exclude: ["Thaumcraft-*.jar", "Botania*.jar", "FarmersDelight*.jar", "SpartanWeaponry*.jar", "CoFH*.jar", "RedstoneFlux*.jar", "Thermal*.jar"])
+    compileOnly fileTree(dir: "libs", include: ["*.jar"], exclude: ["Thaumcraft-*.jar", "Botania*.jar", "FarmersDelight*.jar", "SpartanWeaponry*.jar", "CoFH*.jar", "RedstoneFlux*.jar", "Thermal*.jar", "Ender*.jar"])
     compileOnly rfg.deobf(project.files("libs/Thaumcraft-1.12.2-6.1.BETA26.jar"))
     fileTree(dir: "libs", include: ["Botania*.jar"]).files.each { botaniaJar ->
         compileOnly rfg.deobf(project.files(botaniaJar))
@@ -50,6 +50,9 @@ dependencies {
     }
     fileTree(dir: "libs", include: ["CoFHCore*.jar", "RedstoneFlux*.jar", "Thermal*.jar"]).files.each { thermalJar ->
         compileOnly rfg.deobf(project.files(thermalJar))
+    }
+    fileTree(dir: "libs", include: ["EnderIO*.jar", "EnderCore*.jar"]).files.each { enderJar ->
+        compileOnly rfg.deobf(project.files(enderJar))
     }
     // Only the mixins of the Thermal integration use it.
     compileOnly("zone.rong:mixinbooter:${propertyString('mixin_booter_version')}") {

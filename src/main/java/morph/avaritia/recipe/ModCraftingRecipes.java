@@ -6,6 +6,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.util.NonNullList;
+import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraft.item.ItemStack;
@@ -73,10 +74,15 @@ public final class ModCraftingRecipes {
       add("crystal_matrix_shovel", new ItemStack(ModItems.crystal_matrix_shovel), " I ", " L ", " L ", 'I', crystalIngot, 'L', lattice);
       add("crystal_matrix_hoe", new ItemStack(ModItems.crystal_matrix_hoe), "II ", " L ", " L ", 'I', crystalIngot, 'L', lattice);
 
-      add("neutronium_sword", new ItemStack(ModItems.neutronium_sword), " B ", " B ", " S ", 'B', neutronBlock, 'S', of(ModItems.crystal_matrix_sword));
-      add("neutronium_pickaxe", new ItemStack(ModItems.neutronium_pickaxe), "IBI", " P ", " I ", 'I', neutronIngot, 'B', neutronBlock, 'P', of(ModItems.crystal_matrix_pickaxe));
-      add("neutronium_hoe", new ItemStack(ModItems.neutronium_hoe), "IB ", " H ", " I ", 'I', neutronIngot, 'B', neutronBlock, 'H', of(ModItems.crystal_matrix_hoe));
-      add("neutronium_shovel", new ItemStack(ModItems.neutronium_shovel), " B ", " S ", " I ", 'I', neutronIngot, 'B', neutronBlock, 'S', of(ModItems.crystal_matrix_shovel));
-      add("neutronium_axe", new ItemStack(ModItems.neutronium_axe), "nB ", "nA ", " I ", 'n', nugget, 'I', neutronIngot, 'B', neutronBlock, 'A', of(ModItems.crystal_matrix_axe));
+      add("neutronium_sword", new ItemStack(ModItems.neutronium_sword), " B ", "IWI", " I ", 'B', neutronBlock, 'I', neutronIngot,
+         'W', of(new ItemStack(ModItems.crystal_matrix_sword, 1, OreDictionary.WILDCARD_VALUE)));
+      add("neutronium_pickaxe", new ItemStack(ModItems.neutronium_pickaxe), " B ", "IWI", " I ", 'B', neutronBlock, 'I', neutronIngot,
+         'W', of(new ItemStack(ModItems.crystal_matrix_pickaxe, 1, OreDictionary.WILDCARD_VALUE)));
+      add("neutronium_hoe", new ItemStack(ModItems.neutronium_hoe), " B ", "IWI", " I ", 'B', neutronBlock, 'I', neutronIngot,
+         'W', of(new ItemStack(ModItems.crystal_matrix_hoe, 1, OreDictionary.WILDCARD_VALUE)));
+      add("neutronium_shovel", new ItemStack(ModItems.neutronium_shovel), " B ", "IWI", " I ", 'B', neutronBlock, 'I', neutronIngot,
+         'W', of(new ItemStack(ModItems.crystal_matrix_shovel, 1, OreDictionary.WILDCARD_VALUE)));
+      add("neutronium_axe", new ItemStack(ModItems.neutronium_axe), " B ", "IWI", " I ", 'B', neutronBlock, 'I', neutronIngot,
+         'W', of(new ItemStack(ModItems.crystal_matrix_axe, 1, OreDictionary.WILDCARD_VALUE)));
    }
 }

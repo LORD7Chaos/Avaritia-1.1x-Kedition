@@ -1,0 +1,6 @@
+{
+  "parent": "enderio:item/item_conduit_base_2",
+  "textures": {
+    "all": "avaritia:blocks/enderio/power_core_crystal_matrix"
+  }
+}

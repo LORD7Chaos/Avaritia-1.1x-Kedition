@@ -13,7 +13,7 @@ public abstract class TileDynamoBaseMixin {
     @Inject(method = "getBasePower", at = @At("RETURN"), cancellable = true)
     private void avaritia$power(int level, CallbackInfoReturnable<Integer> info) {
         int tier = ((IAvaritiaTiered) this).avaritia$getTier();
-        info.setReturnValue(info.getReturnValueI() * ThermalTier.power(tier));
+        info.setReturnValue(ThermalTier.boost(info.getReturnValueI(), tier));
     }
     @Inject(method = "getNumAugmentSlots", at = @At("RETURN"), cancellable = true)
     private void avaritia$slots(int level, CallbackInfoReturnable<Integer> info) {

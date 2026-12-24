@@ -67,6 +67,9 @@ public class Proxy {
       } else if (net.minecraftforge.fml.common.Loader.isModLoaded("thermalexpansion") && ConfigHandler.thermalExpansion) {
          org.apache.logging.log4j.LogManager.getLogger("Avaritia").warn("Thermal Expansion integration needs MixinBooter, skipping it");
       }
+      if (Compat.enderio) {
+         morph.avaritia.compat.enderio.EnderIOCompat.preInit();
+      }
       if (Compat.thaumic) {
          try {
             Lucrum.preInit();
@@ -144,6 +147,10 @@ public class Proxy {
       }
       if (Compat.thermal) {
          morph.avaritia.compat.thermal.ThermalCompat.initRecipes();
+      }
+      if (Compat.enderio) {
+         morph.avaritia.compat.enderio.EnderIOCompat.sendGrindingBalls();
+         morph.avaritia.compat.enderio.EnderIOCompat.initRecipes();
       }
       if (Compat.thaumic) {
          try {

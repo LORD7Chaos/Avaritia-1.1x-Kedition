@@ -20,6 +20,7 @@ uniform float opacity;
 uniform vec4 cosmicTint;
 
 uniform mat2 cosmicuvs[cosmiccount];
+uniform int cosmicTextures;
 
 varying vec3 position;
 
@@ -92,7 +93,7 @@ void main (void)
 		int tv = int(mod(floor(v*uvtiles),uvtiles));
 
 		int position = ((1777541 * tu) + (7649689 * tv) + (3612703 * (i+31)) + 1723609 ) ^ 50943779;
-		int symbol = int(mod(position, cosmicoutof));
+		int roll = position % cosmicoutof;
 		int rotation = int(mod(pow(tu,float(tv)) + tu + 3 + tv*i, 8));
 		bool flip = false;
 		if (rotation >= 4) {
@@ -100,7 +101,9 @@ void main (void)
 			flip = true;
 		}
 
-		if (symbol >= 0 && symbol < cosmiccount) {
+		if (roll >= 0 && roll < cosmiccount) {
+
+			int symbol = (position / cosmicoutof) % cosmicTextures;
 
 			vec2 cosmictex = vec2(1.0,1.0);
 			vec4 tcol = vec4(1.0,0.0,0.0,1.0);

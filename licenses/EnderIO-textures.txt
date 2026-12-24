@@ -1,0 +1,4 @@
+textures/items/enderio use the shapes and shading of item textures of Ender IO (Copyright SleepyTrousers),
+released into the public domain under the Unlicense: https://unlicense.org/
+Their surface comes from the Avaritia resource block textures.
+textures/blocks/enderio are recoloured copies of Ender IO conduit textures (same author and licence).
