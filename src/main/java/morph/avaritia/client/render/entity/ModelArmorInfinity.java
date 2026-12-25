@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Random;
 import morph.avaritia.client.ColourHelper;
 import morph.avaritia.client.render.shader.CosmicShaderHelper;
+import morph.avaritia.compat.mobends.MoBendsCompat;
 import morph.avaritia.init.AvaritiaTextures;
 import morph.avaritia.init.ModItems;
 import net.minecraft.client.Minecraft;
@@ -119,10 +120,10 @@ public class ModelArmorInfinity extends ModelBiped {
       GlStateManager.depthMask(false);
       if (this.invulnRender) {
          GlStateManager.color(1.0F, 1.0F, 1.0F, 0.2F);
-         this.invulnOverlay.render(entity, f, f1, f2, f3, f4, f5);
+         this.renderLayer(this.invulnOverlay, entity, f, f1, f2, f3, f4, f5);
       }
 
-      this.overlay.render(entity, f, f1, f2, f3, f4, f5);
+      this.renderLayer(this.overlay, entity, f, f1, f2, f3, f4, f5);
       CosmicShaderHelper.releaseShader();
       mc.renderEngine.bindTexture(eyeTex);
       GlStateManager.disableLighting();
@@ -163,7 +164,7 @@ public class ModelArmorInfinity extends ModelBiped {
          GlStateManager.disableAlpha();
          GlStateManager.enableBlend();
          GlStateManager.depthMask(false);
-         this.overlay.render(entity, f, f1, f2, f3, f4, f5);
+         this.renderLayer(this.overlay, entity, f, f1, f2, f3, f4, f5);
          CosmicShaderHelper.releaseShader();
          mc.renderEngine.bindTexture(wingGlowTex);
          GlStateManager.disableLighting();
@@ -182,6 +183,11 @@ public class ModelArmorInfinity extends ModelBiped {
          GlStateManager.enableLighting();
          GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
       }
+   }
+
+   private void renderLayer(ModelBiped layer, Entity entity, float f, float f1, float f2, float f3, float f4, float f5) {
+      ModelBiped model = MoBendsCompat.isBent(this) ? MoBendsCompat.bend(layer, this) : layer;
+      model.render(entity, f, f1, f2, f3, f4, f5);
    }
 
    public void update(EntityLivingBase entityLiving, ItemStack itemstack, EntityEquipmentSlot armorSlot) {
@@ -333,6 +339,7 @@ public class ModelArmorInfinity extends ModelBiped {
    }
 
    public void rebuildOverlay() {
+      MoBendsCompat.forgetBentModels();
       this.rebuildWings();
       this.overlay.rebuild(AvaritiaTextures.INFINITY_ARMOR_MASK, AvaritiaTextures.INFINITY_ARMOR_MASK_WINGS);
       this.invulnOverlay.rebuild(AvaritiaTextures.INFINITY_ARMOR_MASK_INV, null);

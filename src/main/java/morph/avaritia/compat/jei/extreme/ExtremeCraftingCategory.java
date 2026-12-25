@@ -61,8 +61,8 @@ public class ExtremeCraftingCategory implements IRecipeCategory<ExtremeRecipeWra
 
                for (int i = 0; i < height; i++) {
                   for (int j = 0; j < 9; j++) {
-                     int index = i + j * 9;
-                     int oldidx = i + j * width;
+                     int index = j + i * 9;
+                     int oldidx = j + i * width;
                      if (j < width) {
                         newInputs.set(index, inputs.get(oldidx));
                      }

@@ -82,6 +82,10 @@ public class ModBlocks {
       triple_compressed_neutron_collector = registerBlock(new morph.avaritia.block.BlockTripleCompressedNeutronCollector());
       registerItemBlock(triple_compressed_neutron_collector);
       GameRegistry.registerTileEntity(morph.avaritia.tile.TileTripleCompressedNeutronCollector.class, new net.minecraft.util.ResourceLocation("avaritia", "triple_compressed_neutron_collector"));
+      if (net.minecraftforge.fml.common.Loader.isModLoaded("crafttweaker")) {
+         registerItemBlock(registerBlock(new morph.avaritia.factory.BlockRecipeFactory(false)));
+         registerItemBlock(registerBlock(new morph.avaritia.factory.BlockRecipeFactory(true)));
+      }
       neutronium_compressor = registerBlock(new BlockNeutroniumCompressor());
       registerItemBlock(neutronium_compressor);
       GameRegistry.registerTileEntity(TileNeutroniumCompressor.class, "neutronium_compressor");

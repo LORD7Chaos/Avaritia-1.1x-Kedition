@@ -28,7 +28,7 @@ import net.minecraftforge.oredict.OreDictionary;
 @Mod(
    modid = "avaritia",
    name = "Avaritia",
-   version = "3.4.0",
+   version = "2.4.0",
    acceptedMinecraftVersions = "[1.12]",
    dependencies = "required-after:codechickenlib@[3.2.3,);after:thaumcraft;after:bloodmagic;after:botania;after:farmersdelight;after:spartanweaponry;after:thermalexpansion"
 )

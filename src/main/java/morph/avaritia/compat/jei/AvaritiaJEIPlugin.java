@@ -65,7 +65,9 @@ public class AvaritiaJEIPlugin implements IModPlugin {
       registry.handleRecipes(ExtremeShapedRecipe.class, ExtremeRecipeWrapper::new, "Avatitia.Extreme");
       registry.handleRecipes(ExtremeShapelessRecipe.class, ExtremeRecipeWrapper::new, "Avatitia.Extreme");
       registry.addRecipeCatalyst(new ItemStack(ModBlocks.extremeCraftingTable), new String[]{"Avatitia.Extreme"});
-      registry.getRecipeTransferRegistry().addRecipeTransferHandler(ContainerExtremeCrafting.class, "Avatitia.Extreme", 1, 81, 82, 36);
+      registry.getRecipeTransferRegistry().addRecipeTransferHandler(
+            new morph.avaritia.compat.jei.extreme.ExtremeTransferHandler(jeiHelpers.recipeTransferHandlerHelper()), "Avatitia.Extreme");
+      registry.addGhostIngredientHandler(morph.avaritia.factory.GuiRecipeFactory.class, new morph.avaritia.factory.FactoryGhostHandler());
       registry.addRecipeClickArea(GUIExtremeCrafting.class, 175, 79, 28, 26, new String[]{"Avatitia.Extreme"});
       registry.addRecipes(AvaritiaRecipeManager.COMPRESSOR_RECIPES.values(), "Avatitia.Compressor");
       registry.handleRecipes(ICompressorRecipe.class, CompressorRecipeWrapper::new, "Avatitia.Compressor");

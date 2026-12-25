@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "avaritia:blocks/factory/compressor_side",
+    "up": "avaritia:blocks/factory/compressor_top",
+    "down": "avaritia:blocks/factory/compressor_top",
+    "north": "avaritia:blocks/factory/compressor_front",
+    "south": "avaritia:blocks/factory/compressor_side",
+    "east": "avaritia:blocks/factory/compressor_side",
+    "west": "avaritia:blocks/factory/compressor_side"
+  }
+}

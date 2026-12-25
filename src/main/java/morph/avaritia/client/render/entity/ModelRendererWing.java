@@ -19,12 +19,9 @@ public class ModelRendererWing extends ModelRenderer {
 
    public void render(float f) {
       if (!this.isHidden && this.showModel) {
-         GlStateManager.enableCull();
+         GlStateManager.disableCull();
       }
 
       super.render(f);
-      if (!this.isHidden && this.showModel) {
-         GlStateManager.disableCull();
-      }
    }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "avaritia:blocks/factory/table_top",
+    "bottom": "avaritia:blocks/factory/table_top",
+    "side": "avaritia:blocks/factory/table_side"
+  }
+}

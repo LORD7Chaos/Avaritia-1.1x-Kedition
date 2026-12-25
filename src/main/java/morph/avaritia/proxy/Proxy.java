@@ -46,6 +46,8 @@ public class Proxy {
       ModItems.init();
       ModBlocks.init();
       NetworkRegistry.INSTANCE.registerGuiHandler(Avaritia.instance, new GUIHandler());
+      morph.avaritia.factory.FactoryPacket.register();
+      morph.avaritia.network.ExtremeTransferPacket.register();
       MinecraftForge.EVENT_BUS.register(new AbilityHandler());
       MinecraftForge.EVENT_BUS.register(new AvaritiaEventHandler());
       EntityRegistry.registerModEntity(
