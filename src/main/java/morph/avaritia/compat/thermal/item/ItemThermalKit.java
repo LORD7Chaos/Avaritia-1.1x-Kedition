@@ -34,8 +34,10 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class ItemThermalKit extends Item implements IHaloRenderItem {
     private final int tier;
-    public ItemThermalKit(int tier) {
+    private final boolean conversion;
+    public ItemThermalKit(int tier, boolean conversion) {
         this.tier = tier;
+        this.conversion = conversion;
     }
     @Override
     public EnumActionResult onItemUseFirst(EntityPlayer player, World world, BlockPos pos, EnumFacing side,
@@ -50,11 +52,16 @@ public class ItemThermalKit extends Item implements IHaloRenderItem {
         IAvaritiaTiered tiered = (IAvaritiaTiered) tile;
         int level = tile instanceof TileMachineBase ? ((TileMachineBase) tile).getLevel()
                 : ((TileDynamoBase) tile).getLevel();
-        if (level != ThermalTier.RESONANT || tiered.avaritia$getTier() != tier - 1) {
+        if (conversion ? tiered.avaritia$getTier() >= tier
+                : level != ThermalTier.RESONANT || tiered.avaritia$getTier() != tier - 1) {
             return EnumActionResult.PASS;
         }
         if (ServerHelper.isServerWorld(world)) {
-            tiered.avaritia$upgrade(tier);
+            if (conversion) {
+                tiered.avaritia$convert(tier);
+            } else {
+                tiered.avaritia$upgrade(tier);
+            }
             if (!player.capabilities.isCreativeMode) {
                 player.getHeldItem(hand).shrink(1);
             }
@@ -85,8 +92,10 @@ public class ItemThermalKit extends Item implements IHaloRenderItem {
         if (!StringHelper.isShiftKeyDown()) {
             return;
         }
-        tooltip.add(StringHelper.getInfoText("info.thermalfoundation.upgrade.incremental.0"));
-        tooltip.add(StringHelper.getNoticeText("info.avaritia.thermal_upgrade.requires." + tier));
+        String kind = conversion ? "full" : "incremental";
+        tooltip.add(StringHelper.getInfoText("info.thermalfoundation.upgrade." + kind + ".0"));
+        tooltip.add(StringHelper.getNoticeText(conversion ? "info.avaritia.thermal_conversion"
+                : "info.avaritia.thermal_upgrade.requires." + tier));
     }
 
     public boolean hasHalo() {

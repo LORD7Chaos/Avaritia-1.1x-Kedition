@@ -1,6 +1,7 @@
 package morph.avaritia.tile;
 
 import morph.avaritia.block.BlockCompressedFurnace;
+import morph.avaritia.handler.ConfigHandler;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -66,6 +67,7 @@ public class TileCompressedFurnace extends TileEntityFurnace {
                   this.setField(2, 0);
                   this.setField(3, this.getCookTime(this.getStackInSlot(0)));
                   this.smeltItem();
+                  this.smeltExtraItems();
                   dirty = true;
                }
             } else {
@@ -84,6 +86,20 @@ public class TileCompressedFurnace extends TileEntityFurnace {
       }
       if (dirty) {
          this.markDirty();
+      }
+   }
+
+   private void smeltExtraItems() {
+      int items = ConfigHandler.compressedFurnaceItems(this.tier());
+      for (int i = 1; i < items && this.canSmelt(); i++) {
+         if (ConfigHandler.compressedFurnaceBatchUsesFuel) {
+            int cost = this.getCookTime(this.getStackInSlot(0));
+            if (this.getField(0) < cost) {
+               return;
+            }
+            this.setField(0, this.getField(0) - cost);
+         }
+         this.smeltItem();
       }
    }
 

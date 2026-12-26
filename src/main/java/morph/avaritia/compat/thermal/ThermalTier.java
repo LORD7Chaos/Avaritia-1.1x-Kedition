@@ -34,6 +34,19 @@ public final class ThermalTier {
         }
     }
 
+    public static int items(int tier) {
+        switch (clamp(tier)) {
+            case 1:
+                return ConfigHandler.crystalMatrixKitItems;
+            case 2:
+                return ConfigHandler.neutroniumKitItems;
+            case 3:
+                return ConfigHandler.infinityKitItems;
+            default:
+                return 1;
+        }
+    }
+
     public static int augments(int tier) {
         return AUGMENTS[clamp(tier)];
     }

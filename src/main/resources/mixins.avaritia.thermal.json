@@ -6,7 +6,7 @@
   "mixins": [
     "TileAugmentableSecureMixin",
     "BlockCoreTileMixin",
-    "TileMachineBaseMixin",
+    "TileMachineBaseMixin",
     "TileDynamoBaseMixin",
     "BlockMachineMixin",
     "BlockDynamoMixin"

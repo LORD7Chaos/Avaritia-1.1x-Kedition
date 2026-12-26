@@ -508,3 +508,7 @@ chat.avaritia.recipe_factory.created=Крафт для «%s» создан
 chat.avaritia.recipe_factory.removed=Крафты для «%s» удалены
 chat.avaritia.recipe_factory.denied=Менять крафты могут только игроки в креативе или операторы
 chat.avaritia.recipe_factory.failed=Не удалось изменить крафт, смотрите лог
+item.avaritia.thermal_conversion_crystal_matrix.name=Набор преобразования из кристальной матрицы
+item.avaritia.thermal_conversion_neutronium.name=Нейтрониевый набор преобразования
+item.avaritia.thermal_conversion_infinity.name=Бесконечный набор преобразования
+info.avaritia.thermal_conversion=Улучшает любой более низкий уровень.

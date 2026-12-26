@@ -3,6 +3,7 @@ package morph.avaritia.compat.thermal;
 import java.util.ArrayList;
 import java.util.List;
 import morph.avaritia.compat.thermal.item.ItemThermalKit;
+import morph.avaritia.handler.ConfigHandler;
 import morph.avaritia.init.ModBlocks;
 import morph.avaritia.init.ModItems;
 import morph.avaritia.recipe.ExtremeCraftingManager;
@@ -29,13 +30,21 @@ public final class ThermalCompat {
     }
     public static void preInit() {
         for (int tier = 1; tier <= ThermalTier.MAX; tier++) {
-            String name = "thermal_upgrade_" + ThermalTier.name(tier);
-            Item kit = new ItemThermalKit(tier).setRegistryName("avaritia", name)
-                    .setTranslationKey("avaritia." + name).setCreativeTab(TAB);
-            KITS.add(kit);
-            ModBlocks.registerItem(kit);
+            register("thermal_upgrade_", tier, false);
+        }
+        if (ConfigHandler.thermalConversionKits) {
+            for (int tier = 1; tier <= ThermalTier.MAX; tier++) {
+                register("thermal_conversion_", tier, true);
+            }
         }
         MinecraftForge.EVENT_BUS.register(new ThermalEvents());
+    }
+    private static void register(String prefix, int tier, boolean conversion) {
+        String name = prefix + ThermalTier.name(tier);
+        Item kit = new ItemThermalKit(tier, conversion).setRegistryName("avaritia", name)
+                .setTranslationKey("avaritia." + name).setCreativeTab(TAB);
+        KITS.add(kit);
+        ModBlocks.registerItem(kit);
     }
     public static void initRecipes() {
         Item upgrade = ForgeRegistries.ITEMS.getValue(new ResourceLocation("thermalfoundation", "upgrade"));
@@ -62,6 +71,17 @@ public final class ThermalCompat {
                 'G', ModItems.neutronium_gear,
                 'X', ModItems.infinity_catalyst,
                 'K', KITS.get(1));
+        if (ConfigHandler.thermalConversionKits) {
+            conversion(KITS.get(3), new ItemStack(upgrade, 1, RESONANT_CONVERSION), KITS.get(0));
+            conversion(KITS.get(4), KITS.get(3), KITS.get(1));
+            conversion(KITS.get(5), KITS.get(4), KITS.get(2));
+        }
+    }
+    private static void conversion(Item result, Object previous, Item kit) {
+        GameRegistry.addShapelessRecipe(new ResourceLocation("avaritia", result.getRegistryName().getPath()), null,
+                new ItemStack(result), Ingredient.fromStacks(previous instanceof Item
+                        ? new ItemStack((Item) previous) : (ItemStack) previous),
+                Ingredient.fromItem(kit));
     }
     private static void recipe(Item result, Object... recipe) {
         GameRegistry.addShapedRecipe(new ResourceLocation("avaritia", result.getRegistryName().getPath()), null,

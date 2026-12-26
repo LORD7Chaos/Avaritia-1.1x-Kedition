@@ -701,3 +701,7 @@ chat.avaritia.recipe_factory.created=Recipe for %s created
 chat.avaritia.recipe_factory.removed=Recipes for %s removed
 chat.avaritia.recipe_factory.denied=Only creative players or operators can change recipes
 chat.avaritia.recipe_factory.failed=Failed to change the recipe, see the log
+item.avaritia.thermal_conversion_crystal_matrix.name=Crystal Matrix Conversion Kit
+item.avaritia.thermal_conversion_neutronium.name=Neutronium Conversion Kit
+item.avaritia.thermal_conversion_infinity.name=Infinity Conversion Kit
+info.avaritia.thermal_conversion=Upgrades any lower tier.

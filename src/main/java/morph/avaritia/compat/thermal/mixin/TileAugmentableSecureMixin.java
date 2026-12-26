@@ -42,6 +42,15 @@ public abstract class TileAugmentableSecureMixin implements IAvaritiaTiered {
         self.markDirty();
         self.sendTilePacket(Side.CLIENT);
     }
+    @Override
+    public void avaritia$convert(int tier) {
+        avaritia$setTier(tier);
+        setLevel(ThermalTier.RESONANT);
+        updateAugmentStatus();
+        TileCore self = (TileCore) (Object) this;
+        self.markDirty();
+        self.sendTilePacket(Side.CLIENT);
+    }
     @Inject(method = {"readFromNBT", "func_145839_a"}, at = @At("HEAD"))
     private void avaritia$read(NBTTagCompound tag, CallbackInfo info) {
         avaritia$tier = ThermalTier.clamp(tag.getByte(ThermalTier.TAG));

@@ -55,6 +55,14 @@ public class ConfigHandler {
    public static double crystalMatrixKitSpeed = 2.0D;
    public static double neutroniumKitSpeed = 4.0D;
    public static double infinityKitSpeed = 8.0D;
+   public static int crystalMatrixKitItems = 8;
+   public static int neutroniumKitItems = 16;
+   public static int infinityKitItems = 64;
+   public static boolean thermalBatchUsesEnergy = false;
+   public static boolean thermalConversionKits = true;
+   private static boolean compressedFurnaceBatch = true;
+   private static final int[] compressedFurnaceItems = {2, 4, 8};
+   public static boolean compressedFurnaceBatchUsesFuel = false;
 
    public static void init(File file) {
       config = new ConfigFile(file, false);
@@ -131,6 +139,29 @@ public class ConfigHandler {
       crystalMatrixKitSpeed = decimal(general.getTag("crystal_matrix_speed").setDefaultString("2.0").getString(), 2.0D, 1.0D, 1000.0D);
       neutroniumKitSpeed = decimal(general.getTag("neutronium_speed").setDefaultString("4.0").getString(), 4.0D, 1.0D, 1000.0D);
       infinityKitSpeed = decimal(general.getTag("infinity_speed").setDefaultString("8.0").getString(), 8.0D, 1.0D, 1000.0D);
+      tag = general.getTag("crystal_matrix_items");
+      tag.setComment("How many times a machine with this kit repeats its recipe in one operation, from 1 (disabled) to 64. Limited by the input, the output space and the fluids. Dynamos are not affected.");
+      crystalMatrixKitItems = Math.max(1, Math.min(64, tag.setDefaultInt(8).getInt()));
+      neutroniumKitItems = Math.max(1, Math.min(64, general.getTag("neutronium_items").setDefaultInt(16).getInt()));
+      infinityKitItems = Math.max(1, Math.min(64, general.getTag("infinity_items").setDefaultInt(64).getInt()));
+      tag = general.getTag("batch_uses_energy");
+      tag.setComment("Disabled, the whole operation costs as much energy as a single recipe. Enabled, every additional recipe also takes its energy from the machine buffer.");
+      thermalBatchUsesEnergy = tag.setDefaultBoolean(false).getBoolean();
+      tag = general.getTag("conversion_kits");
+      tag.setComment("Adds the conversion kits, which upgrade a machine or dynamo of any lower tier at once.");
+      thermalConversionKits = tag.setDefaultBoolean(true).getBoolean();
+      general = config.getTag("compressed_furnaces");
+      general.setComment("Items smelted per operation by the compressed furnaces, limited by the input and the output slot. Restart the game after changing.");
+      tag = general.getTag("enabled");
+      tag.setComment("Disabled, the compressed furnaces smelt one item per operation.");
+      compressedFurnaceBatch = tag.setDefaultBoolean(true).getBoolean();
+      String[] furnaces = {"compressed_items", "double_compressed_items", "triple_compressed_items"};
+      for (int i = 0; i < furnaces.length; i++) {
+         compressedFurnaceItems[i] = Math.max(1, Math.min(64, general.getTag(furnaces[i]).setDefaultInt(compressedFurnaceItems[i]).getInt()));
+      }
+      tag = general.getTag("batch_uses_fuel");
+      tag.setComment("Disabled, the whole operation burns as much fuel as a single item. Enabled, every additional item also takes its burn time.");
+      compressedFurnaceBatchUsesFuel = tag.setDefaultBoolean(false).getBoolean();
       general = config.getTag("balance");
       general.setComment("Balance modifications for the Compressor.");
       tag = general.getTag("cost_modifier");
@@ -151,6 +182,10 @@ public class ConfigHandler {
       tag.setComment("How many of the star textures the cosmic render uses, from 1 (only cosmic_0) to 16 (cosmic_0 to cosmic_15). The number of stars stays the same.");
       cosmicTextures = Math.max(1, Math.min(16, tag.setDefaultInt(8).getInt()));
       config.save();
+   }
+
+   public static int compressedFurnaceItems(int tier) {
+      return compressedFurnaceBatch ? compressedFurnaceItems[Math.max(1, Math.min(3, tier)) - 1] : 1;
    }
 
    private static void loadEnderIO() {
